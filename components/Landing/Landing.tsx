@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import Navbar from "../navbar/Navbar";
+import { ArrowDown, ArrowRight } from "../ui/ArrowIcon";
 
 
 export default function Landing() {
@@ -147,7 +148,7 @@ export default function Landing() {
               </span>
 
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#050B18] transition duration-300 group-hover:translate-x-1">
-                →
+                <ArrowRight className="h-4 w-4" />
               </span>
 
             </button>
@@ -224,7 +225,7 @@ export default function Landing() {
           </span>
 
           <span className="flex h-8 w-8 animate-bounce items-center justify-center rounded-full border border-white/10 text-xs text-white/50">
-            ↓
+            <ArrowDown className="h-3.5 w-3.5" />
           </span>
 
         </div>

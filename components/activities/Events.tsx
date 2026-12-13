@@ -1,3 +1,5 @@
+import { ArrowRight } from "../ui/ArrowIcon";
+
 const events = [
   {
     number: "01",
@@ -206,7 +208,7 @@ export default function Events() {
                   "
                 >
                   Explore
-                  <span className="text-sm">→</span>
+                  <ArrowRight className="h-4 w-4" />
                 </button>
 
               </div>
@@ -291,7 +293,7 @@ export default function Events() {
                       group-hover:text-[#42D5FF]
                     "
                   >
-                    →
+                    <ArrowRight className="h-4 w-4" />
                   </span>
 
                 </div>

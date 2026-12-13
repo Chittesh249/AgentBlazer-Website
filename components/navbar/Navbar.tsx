@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect } from "react";
+import { ArrowRight } from "../ui/ArrowIcon";
 
 interface NavbarProps {
   open: boolean;
@@ -251,17 +252,17 @@ export default function Navbar({ open, onClose }: NavbarProps) {
                   className="
                     ml-auto
                     mr-2
-                    text-xl
+                    inline-flex
+                    items-center
                     text-[#69D7FF]
                     opacity-0
                     transition-all
                     duration-300
                     group-hover:mr-0
                     group-hover:opacity-100
-                    sm:text-2xl
                   "
                 >
-                  →
+                  <ArrowRight className="h-5 w-5 sm:h-6 sm:w-6" />
                 </span>
               </Link>
             ))}
