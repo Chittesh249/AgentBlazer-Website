@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const events = [
   {
     number: "01",
@@ -29,7 +31,7 @@ export default function Events() {
   return (
     <section
       id="events"
-      className="relative overflow-hidden bg-[#061226] text-white"
+      className="relative overflow-hidden bg-[#0D1526] text-white"
     >
       {/* Grid background */}
       <div
@@ -43,16 +45,16 @@ export default function Events() {
       />
 
       {/* Soft glow */}
-      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[600px] w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#0879C9]/10 blur-[160px]" />
+      
 
       <div className="relative mx-auto max-w-[1500px] px-6 py-24 sm:px-10 sm:py-32 lg:px-16">
 
         {/* ───────────────── HEADER ───────────────── */}
 
-        <div className="grid gap-10 lg:grid-cols-[1fr_0.45fr] lg:items-end">
+        <div data-reveal className="grid gap-10 lg:grid-cols-[1fr_0.45fr] lg:items-end">
 
           <div>
-            <h2
+            <h2 data-parallax="0.08"
               className="
                 mt-6
                 max-w-[950px]
@@ -72,14 +74,10 @@ export default function Events() {
               <span
                 className="
                   inline-block
-                  bg-gradient-to-r
-                  from-white
-                  via-[#66D9FF]
-                  to-[#8067F5]
-                  bg-clip-text
+                  text-[#8FB8EE]
                   pb-2
                   pr-4
-                  text-transparent
+                 
                 "
               >
                 HAPPENING.
@@ -97,7 +95,7 @@ export default function Events() {
 
         {/* ───────────────── EVENT CARDS ───────────────── */}
 
-        <div className="mt-20 grid gap-5 lg:grid-cols-2">
+        <div data-reveal className="mt-20 grid gap-5 lg:grid-cols-2">
 
           {/* FEATURED CARD */}
 
@@ -114,29 +112,14 @@ export default function Events() {
               transition-all
               duration-500
               hover:-translate-y-1
-              hover:border-[#42D5FF]/30
+              hover:border-[#8FB8EE]/30
               sm:p-12
               lg:row-span-2
             "
           >
 
             {/* Glow */}
-            <div
-              className="
-                pointer-events-none
-                absolute
-                -right-32
-                -top-32
-                h-[450px]
-                w-[450px]
-                rounded-full
-                bg-[#00A1E0]/15
-                blur-[100px]
-                transition-all
-                duration-700
-                group-hover:bg-[#00A1E0]/25
-              "
-            />
+            
 
             <div className="relative flex h-full flex-col justify-between">
 
@@ -148,7 +131,7 @@ export default function Events() {
                     01
                   </span>
 
-                  <span className="text-[9px] font-semibold uppercase tracking-[0.35em] text-[#42D5FF]">
+                  <span className="text-[9px] font-semibold uppercase tracking-[0.35em] text-[#8FB8EE]">
                     WORKSHOP
                   </span>
 
@@ -183,9 +166,10 @@ export default function Events() {
                   AI-powered development.
                 </p>
 
-                <button
+                <Link href="/events"
                   className="
                     flex
+                    min-h-[44px]
                     w-fit
                     items-center
                     gap-3
@@ -201,13 +185,13 @@ export default function Events() {
                     text-white/60
                     transition-all
                     duration-300
-                    hover:border-[#42D5FF]/40
-                    hover:text-[#42D5FF]
+                    hover:border-[#8FB8EE]/40
+                    hover:text-[#8FB8EE]
                   "
                 >
                   Explore
                   <span className="text-sm">→</span>
-                </button>
+                </Link>
 
               </div>
 
@@ -241,8 +225,8 @@ export default function Events() {
               {/* Top accent */}
               <div
                 className={`absolute left-0 right-0 top-0 h-[2px] ${event.number === "02"
-                    ? "bg-gradient-to-r from-[#5B8CFF] to-[#8067F5]"
-                    : "bg-gradient-to-r from-[#00C6FF] to-[#42D5FF]"
+                    ? "bg-[#1E4E9C]"
+                    : "bg-[#4A90D9]"
                   }`}
               />
 
@@ -274,11 +258,15 @@ export default function Events() {
 
                 <div className="mt-8 flex justify-end">
 
-                  <span
+                  <Link
+                    href="/events"
+                    aria-label={`Explore ${event.title} events`}
                     className="
                       flex
-                      h-10
-                      w-10
+                      h-11
+                      w-11
+                      min-h-[44px]
+                      min-w-[44px]
                       items-center
                       justify-center
                       rounded-full
@@ -287,12 +275,13 @@ export default function Events() {
                       text-white/30
                       transition-all
                       duration-300
-                      group-hover:border-[#42D5FF]/40
-                      group-hover:text-[#42D5FF]
+                      group-hover:border-[#8FB8EE]/40
+                      group-hover:text-[#8FB8EE]
+                      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8FB8EE]
                     "
                   >
                     →
-                  </span>
+                  </Link>
 
                 </div>
 
@@ -314,7 +303,7 @@ export default function Events() {
               Something new is always happening inside Salesforce Campus Club.
             </p>
 
-            <span className="text-[9px] font-semibold uppercase tracking-[0.35em] text-[#42D5FF]">
+            <span className="text-[9px] font-semibold uppercase tracking-[0.35em] text-[#8FB8EE]">
               Learn • Build • Experiment
             </span>
 

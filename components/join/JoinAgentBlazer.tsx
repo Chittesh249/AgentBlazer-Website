@@ -18,20 +18,20 @@ export default function JoinAgentblazer() {
       />
 
       {/* Glows */}
-      <div className="pointer-events-none absolute -left-32 top-1/2 h-80 w-80 -translate-y-1/2 rounded-full bg-[#00A1E0] opacity-30 blur-[120px]" />
+      
 
-      <div className="pointer-events-none absolute -right-32 top-1/3 h-96 w-96 rounded-full bg-[#8B5CF6] opacity-30 blur-[140px]" />
+      
 
       {/* Content */}
-      <div className="relative mx-auto flex max-w-7xl flex-col items-center text-center">
+      <div data-reveal className="relative mx-auto flex max-w-7xl flex-col items-center text-center">
         <p className="mb-5 text-sm font-semibold tracking-[0.3em] text-white/70">
           SALESFORCE CAMPUS CLUB
         </p>
 
-        <h2 className="max-w-5xl text-[clamp(3.5rem,9vw,8.5rem)] font-black leading-[0.9] tracking-[-0.06em] text-white">
+        <h2 data-parallax="0.08" className="max-w-5xl text-[clamp(3.5rem,9vw,8.5rem)] font-black leading-[0.9] tracking-[-0.06em] text-white">
           READY TO
           <br />
-          <span className="bg-gradient-to-r from-white via-[#69D7FF] to-[#C4B5FD] bg-clip-text pb-2 pr-3 text-transparent">
+          <span className="text-[#8FB8EE] pb-2 pr-3">
             BUILD?
           </span>
         </h2>
@@ -45,7 +45,7 @@ export default function JoinAgentblazer() {
           href="https://forms.cloud.microsoft/r/uayWukJAGZ"
           target="_blank"
           rel="noopener noreferrer"
-          className="group mt-10 inline-flex items-center gap-4 rounded-full bg-white px-7 py-4 text-sm font-bold tracking-wide text-[#061A40] transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl"
+          className="group mt-10 inline-flex items-center gap-4 rounded-full bg-white px-7 py-4 text-sm font-bold tracking-wide text-[#141B2A] transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl"
         >
           JOIN SALESFORCE CAMPUS CLUB
           <span className="text-lg transition-transform duration-300 group-hover:translate-x-1">

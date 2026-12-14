@@ -3,31 +3,31 @@ import Image from "next/image";
 const characters = [
   {
     name: "Appy",
-    image: "/images/Appy.png",
+    image: "/images/Appy.webp",
     position: "left-[4%] top-[25%]",
     size: "h-40 w-40 sm:h-52 sm:w-52",
   },
   {
     name: "Astro",
-    image: "/images/Astro.png",
+    image: "/images/Astro.webp",
     position: "left-[20%] top-[8%]",
     size: "h-36 w-36 sm:h-48 sm:w-48",
   },
   {
     name: "Codey",
-    image: "/images/Codey.png",
+    image: "/images/Codey.webp",
     position: "right-[18%] top-[8%]",
     size: "h-36 w-36 sm:h-48 sm:w-48",
   },
   {
     name: "Einstein",
-    image: "/images/Einstein.png",
+    image: "/images/Einstein.webp",
     position: "right-[3%] top-[28%]",
     size: "h-40 w-40 sm:h-52 sm:w-52",
   },
   {
     name: "Ruth",
-    image: "/images/Ruth.png",
+    image: "/images/Ruth.webp",
     position: "left-[38%] bottom-[2%]",
     size: "h-40 w-40 sm:h-52 sm:w-52",
   },
@@ -37,10 +37,10 @@ export default function Community() {
   return (
     <section
       id="community"
-      className="relative overflow-hidden bg-[#F4FAFF] text-[#061A40]"
+      className="relative overflow-hidden bg-[#F7F4EE] text-[#141B2A]"
     >
       {/* Background glow */}
-      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[650px] w-[650px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#00A1E0]/10 blur-[150px]" />
+      
 
       {/* Decorative grid */}
       <div
@@ -59,7 +59,7 @@ export default function Community() {
             HEADER
         ================================================= */}
 
-        <div className="flex items-end justify-between">
+        <div data-reveal className="flex items-end justify-between">
 
           <div>
 
@@ -67,19 +67,19 @@ export default function Community() {
               The people behind the ideas
             </p>
 
-            <h2
+            <h2 data-parallax="0.1"
                 className="mt-5 max-w-full overflow-visible pb-4 text-[13vw] font-black leading-[0.9] tracking-[-0.06em] sm:text-[14vw] md:text-[12vw] lg:text-[9vw]">
                 THE
                 <br />
 
-                <span className="inline-block max-w-full bg-gradient-to-r from-[#0B5CAB] via-[#00A1E0] to-[#8B5CF6] bg-clip-text pb-3 pr-4 text-transparent">
+                <span className="inline-block max-w-full text-[#1E4E9C] pb-3 pr-4">
                     COMMUNITY.
                 </span>
             </h2>
 
           </div>
 
-          <p className="mb-2 hidden max-w-xs text-right text-sm leading-6 text-[#061A40]/40 lg:block">
+          <p className="mb-2 hidden max-w-xs text-right text-sm leading-6 text-[#141B2A]/40 lg:block">
             A community built around curiosity, collaboration and the
             willingness to create something new.
           </p>
@@ -91,13 +91,13 @@ export default function Community() {
             CHARACTER SPACE
         ================================================= */}
 
-        <div className="relative mt-12 min-h-[680px] sm:min-h-[780px]">
+        <div data-reveal className="relative mt-12 min-h-[680px] sm:min-h-[780px]">
 
           {/* Central circle */}
 
           <div className="absolute left-1/2 top-1/2 h-[280px] w-[280px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#0B5CAB]/10 bg-white/60 shadow-[0_30px_100px_rgba(3,45,96,0.08)] backdrop-blur-sm sm:h-[390px] sm:w-[390px]" />
 
-          <div className="absolute left-1/2 top-1/2 h-[210px] w-[210px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#00A1E0]/10 sm:h-[300px] sm:w-[300px]" />
+          <div className="absolute left-1/2 top-1/2 h-[210px] w-[210px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#4A90D9]/10 sm:h-[300px] sm:w-[300px]" />
 
 
           {/* Central text */}
@@ -124,9 +124,9 @@ export default function Community() {
 
           {/* Connecting lines */}
 
-          <div className="pointer-events-none absolute left-1/2 top-1/2 hidden h-[1px] w-[70%] -translate-x-1/2 bg-gradient-to-r from-transparent via-[#0B5CAB]/10 to-transparent sm:block" />
+          <div className="pointer-events-none absolute left-1/2 top-1/2 hidden h-[1px] w-[70%] -translate-x-1/2 bg-white/10 sm:block" />
 
-          <div className="pointer-events-none absolute left-1/2 top-1/2 hidden h-[70%] w-[1px] -translate-y-1/2 bg-gradient-to-b from-transparent via-[#0B5CAB]/10 to-transparent sm:block" />
+          <div className="pointer-events-none absolute left-1/2 top-1/2 hidden h-[70%] w-[1px] -translate-y-1/2 bg-white/10 sm:block" />
 
 
           {/* Characters */}
@@ -157,7 +157,7 @@ export default function Community() {
 
                 {/* Name */}
 
-                <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-2 whitespace-nowrap rounded-full border border-[#061A40]/10 bg-white/90 px-3 py-1.5 text-[8px] font-semibold uppercase tracking-[0.2em] text-[#061A40]/50 opacity-0 shadow-md backdrop-blur-md transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-2 whitespace-nowrap rounded-full border border-[#141B2A]/10 bg-white/90 px-3 py-1.5 text-[8px] font-semibold uppercase tracking-[0.2em] text-[#141B2A]/50 opacity-0 shadow-md backdrop-blur-md transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
                   {character.name}
                 </div>
 
@@ -195,18 +195,18 @@ export default function Community() {
             BOTTOM
         ================================================= */}
 
-        <div className="border-t border-[#061A40]/10 pt-7">
+        <div className="border-t border-[#141B2A]/10 pt-7">
 
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
 
-            <p className="max-w-xl text-sm leading-6 text-[#061A40]/45">
+            <p className="max-w-xl text-sm leading-6 text-[#141B2A]/45">
               Technology becomes more meaningful when people learn, experiment
               and build together.
             </p>
 
             <div className="flex items-center gap-3 text-[9px] font-semibold uppercase tracking-[0.25em] text-[#0B5CAB]">
 
-              <span className="h-2 w-2 rounded-full bg-[#00A1E0]" />
+              <span className="h-2 w-2 rounded-full bg-[#4A90D9]" />
 
               Learn together • Build together
 

@@ -5,10 +5,14 @@ import Events from "@/components/activities/Events";
 import Community from "@/components/community/Community";
 import JoinAgentblazer from "@/components/join/JoinAgentBlazer";
 import Footer from "@/components/footer/Footer";
+import ParallaxDriver from "@/components/parallax/ParallaxDriver";
+import RevealDriver from "@/components/parallax/RevealDriver";
 
 export default function Home() {
   return(
     <main>
+      <ParallaxDriver />
+      <RevealDriver />
       <Landing />
       <About />
       <WhatWEDo />

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 
 const activities = [
   {
@@ -39,12 +40,12 @@ export default function WhatWEDo() {
   return (
     <section
       id="what-we-do"
-      className="relative overflow-hidden bg-[#050B18] text-white"
+      className="relative overflow-hidden bg-[#0A0F1D] text-white"
     >
       {/* Background glow */}
-      <div className="pointer-events-none absolute -left-60 top-1/3 h-[600px] w-[600px] rounded-full bg-[#0066FF]/10 blur-[160px]" />
+      
 
-      <div className="pointer-events-none absolute -right-60 bottom-0 h-[500px] w-[500px] rounded-full bg-[#00A1E0]/10 blur-[150px]" />
+      
 
       {/* Subtle grid */}
       <div
@@ -63,19 +64,19 @@ export default function WhatWEDo() {
             HEADER
         ================================================= */}
 
-        <div className="grid gap-8 lg:grid-cols-[1fr_0.7fr]">
+        <div data-reveal className="grid gap-8 lg:grid-cols-[1fr_0.7fr]">
 
           <div>
 
-            <p className="text-[10px] font-semibold uppercase tracking-[0.35em] text-[#69D7FF] sm:text-xs">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.35em] text-[#8FB8EE] sm:text-xs">
               How we grow
             </p>
 
-            <h2 className="mt-5 text-[17vw] font-black leading-[0.9] tracking-[-0.08em] sm:text-[13vw] lg:text-[9vw] pb-2">
+            <h2 data-parallax="0.08" className="mt-5 text-[17vw] font-black leading-[0.9] tracking-[-0.08em] sm:text-[13vw] lg:text-[9vw] pb-2">
                 WHAT
                 <br />
 
-                <span className="inline-block bg-gradient-to-r from-white via-[#69D7FF] to-[#8B5CF6] bg-clip-text pb-2 pr-3 text-transparent">
+                <span className="inline-block text-[#8FB8EE] pb-2 pr-3">
                     WE DO.
                 </span>
             </h2>
@@ -99,7 +100,7 @@ export default function WhatWEDo() {
             ACTIVITIES
         ================================================= */}
 
-        <div className="mt-20 border-t border-white/10">
+        <div data-reveal className="mt-20 border-t border-white/10">
 
           {activities.map((activity, index) => {
             const isActive = active === index;
@@ -122,7 +123,7 @@ export default function WhatWEDo() {
                     transition-all
                     duration-500
                     sm:py-10
-                    lg:grid-cols-[100px_1fr_0.8fr_60px]
+                    lg:grid-cols-[100px_1fr_0.8fr]
                     lg:items-center
                     lg:gap-10
                     lg:py-12
@@ -141,8 +142,8 @@ export default function WhatWEDo() {
                       text-xs font-medium tracking-[0.2em] transition-colors duration-300
                       ${
                         isActive
-                          ? "text-[#69D7FF]"
-                          : "text-[#69D7FF] lg:text-white/20"
+                          ? "text-[#8FB8EE]"
+                          : "text-[#8FB8EE] lg:text-white/20"
                       }
                     `}
                   >
@@ -201,8 +202,8 @@ export default function WhatWEDo() {
                             transition-colors
                             ${
                               isActive
-                                ? "border-[#69D7FF]/20 bg-[#69D7FF]/5 text-[#69D7FF]"
-                                : "border-[#69D7FF]/20 bg-[#69D7FF]/5 text-[#69D7FF] lg:border-white/10 lg:bg-transparent lg:text-white/25"
+                                ? "border-[#8FB8EE]/20 bg-[#8FB8EE]/5 text-[#8FB8EE]"
+                                : "border-[#8FB8EE]/20 bg-[#8FB8EE]/5 text-[#8FB8EE] lg:border-white/10 lg:bg-transparent lg:text-white/25"
                             }
                           `}
                         >
@@ -214,31 +215,6 @@ export default function WhatWEDo() {
 
                   </div>
 
-
-                  {/* Arrow */}
-
-                  <span
-                    className={`
-                      hidden
-                      h-11
-                      w-11
-                      items-center
-                      justify-center
-                      rounded-full
-                      border
-                      text-lg
-                      transition-all
-                      duration-500
-                      lg:flex
-                      ${
-                        isActive
-                          ? "translate-x-0 border-[#69D7FF]/40 bg-[#69D7FF]/10 text-[#69D7FF]"
-                          : "translate-x-2 border-white/10 text-white/20"
-                      }
-                    `}
-                  >
-                    →
-                  </span>
 
                 </div>
               </button>
@@ -258,9 +234,9 @@ export default function WhatWEDo() {
             Community • Collaboration • Growth
           </p>
 
-          <p className="max-w-sm text-xs leading-5 text-white/30 sm:text-right">
-            Every activity is an opportunity to discover something new.
-          </p>
+          <Link href="/events" className="inline-flex min-h-[44px] max-w-sm items-center text-xs leading-5 text-white/30 transition hover:text-[#8FB8EE] sm:text-right">
+            Every activity is an opportunity to discover something new. →
+          </Link>
 
         </div>
 
