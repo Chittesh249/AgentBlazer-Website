@@ -82,7 +82,7 @@ export default function Navbar({ open, onClose }: NavbarProps) {
         inset-0
         z-[200]
         overflow-hidden
-        bg-[#050B18]
+        bg-[#0A0F1D]
         transition-all
         duration-500
         ease-[cubic-bezier(0.22,1,0.36,1)]
@@ -117,12 +117,12 @@ export default function Navbar({ open, onClose }: NavbarProps) {
       {/* =================================================
           GLOW — TOP RIGHT
       ================================================= */}
-      <div className="pointer-events-none absolute -right-40 -top-40 h-[650px] w-[650px] rounded-full bg-[#0066FF]/15 blur-[150px]" />
+      
 
       {/* =================================================
           GLOW — BOTTOM LEFT
       ================================================= */}
-      <div className="pointer-events-none absolute -bottom-60 -left-40 h-[600px] w-[600px] rounded-full bg-[#8B5CF6]/10 blur-[150px]" />
+      
 
       {/* =================================================
           MAIN
@@ -134,7 +134,7 @@ export default function Navbar({ open, onClose }: NavbarProps) {
         <header className="flex items-center justify-between border-b border-white/10 pb-6">
           {/* Brand */}
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border border-[#69D7FF]/50 bg-[#00A1E0]/10">
+            <div className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border border-[#8FB8EE]/50 bg-[#4A90D9]/10">
               <Image
                 src="/images/club logo.jpg"
                 alt="Salesforce Campus Club Logo"
@@ -146,7 +146,7 @@ export default function Navbar({ open, onClose }: NavbarProps) {
 
             <div>
               <p className="text-sm font-bold tracking-tight text-white">
-                Salesforce <span className="text-[#69D7FF]">Campus Club</span>
+                Salesforce <span className="text-[#8FB8EE]">Campus Club</span>
               </p>
 
               <p className="mt-0.5 text-[8px] uppercase tracking-[0.3em] text-white/30">
@@ -178,7 +178,7 @@ export default function Navbar({ open, onClose }: NavbarProps) {
               backdrop-blur-md
               transition
               duration-300
-              hover:border-[#69D7FF]/50
+              hover:border-[#8FB8EE]/50
               hover:bg-white/[0.08]
               hover:text-white
             "
@@ -225,7 +225,7 @@ export default function Navbar({ open, onClose }: NavbarProps) {
                 }}
               >
                 {/* Number */}
-                <span className="w-10 shrink-0 text-[9px] font-semibold tracking-[0.2em] text-white/20 transition duration-300 group-hover:text-[#69D7FF] sm:w-16">
+                <span className="w-10 shrink-0 text-[9px] font-semibold tracking-[0.2em] text-white/20 transition duration-300 group-hover:text-[#8FB8EE] sm:w-16">
                   {item.number}
                 </span>
 
@@ -252,7 +252,7 @@ export default function Navbar({ open, onClose }: NavbarProps) {
                     ml-auto
                     mr-2
                     text-xl
-                    text-[#69D7FF]
+                    text-[#8FB8EE]
                     opacity-0
                     transition-all
                     duration-300

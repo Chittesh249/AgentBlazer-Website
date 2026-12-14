@@ -5,6 +5,7 @@ import Link from "next/link";
 
 import SiteHeader from "@/components/header/SiteHeader";
 import Footer from "@/components/footer/Footer";
+import RevealDriver from "@/components/parallax/RevealDriver";
 
 const activities = [
   {
@@ -54,13 +55,14 @@ const memberTypes = [
 
 export default function AboutPage() {
   return (
-    <main className="overflow-hidden bg-[#F4FAFF] text-[#061A40]">
+    <main className="overflow-hidden bg-[#F7F4EE] text-[#141B2A]">
+      <RevealDriver />
       <SiteHeader />
 
       {/* =====================================================
           HERO
       ===================================================== */}
-      <section className="relative min-h-[82vh] overflow-hidden bg-[#050B18] text-white">
+      <section className="relative min-h-[82vh] overflow-hidden bg-[#0A0F1D] text-white">
         {/* Grid */}
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.04]"
@@ -73,15 +75,10 @@ export default function AboutPage() {
           }}
         />
 
-        {/* Glows */}
-        <div className="pointer-events-none absolute -right-40 -top-40 h-[650px] w-[650px] rounded-full bg-[#0066FF]/20 blur-[150px]" />
-
-        <div className="pointer-events-none absolute -bottom-60 -left-40 h-[600px] w-[600px] rounded-full bg-[#00A1E0]/15 blur-[150px]" />
-
         <div className="relative mx-auto flex min-h-[82vh] max-w-[1600px] flex-col justify-end px-6 pb-16 pt-32 sm:px-10 sm:pb-20 lg:px-16 lg:pb-24">
           {/* Label */}
           <div className="mb-7 flex items-center gap-3">
-            <span className="h-px w-10 bg-[#00A1E0]" />
+            <span className="h-px w-10 bg-[#4A90D9]" />
 
             <span className="text-[9px] uppercase tracking-[0.35em] text-white/40 sm:text-[10px]">
               The story behind Salesforce Campus Club
@@ -90,13 +87,14 @@ export default function AboutPage() {
 
           {/* Heading */}
           <h1
+            data-reveal
             className="
-              text-[18vw]
+              text-[16vw]
               font-black
               leading-[0.8]
               tracking-[-0.08em]
-              sm:text-[15vw]
-              lg:text-[11vw]
+              sm:text-[12vw]
+              lg:text-[9vw]
             "
           >
             ABOUT
@@ -105,7 +103,7 @@ export default function AboutPage() {
           <div className="mt-8 grid gap-8 border-t border-white/10 pt-7 lg:grid-cols-[1fr_0.5fr] lg:items-end">
             <h2 className="max-w-5xl text-3xl font-bold leading-[1] tracking-[-0.045em] sm:text-5xl lg:text-6xl">
               We started by trying to figure it all out{" "}
-              <span className="bg-gradient-to-r from-[#69D7FF] to-[#8B5CF6] bg-clip-text text-transparent">
+              <span className="text-[#8FB8EE]">
                 together.
               </span>
             </h2>
@@ -121,10 +119,10 @@ export default function AboutPage() {
       {/* =====================================================
           ORIGIN
       ===================================================== */}
-      <section className="relative overflow-hidden bg-[#F4FAFF] px-6 py-24 sm:px-10 lg:px-16 lg:py-32">
+      <section className="relative overflow-hidden bg-[#F7F4EE] px-6 py-24 sm:px-10 lg:px-16 lg:py-32">
         <div className="mx-auto grid max-w-[1500px] gap-16 lg:grid-cols-[0.75fr_1.25fr] lg:items-center">
           {/* Left */}
-          <div>
+          <div data-reveal>
             <p className="mb-5 text-[9px] font-semibold uppercase tracking-[0.35em] text-[#0B5CAB]">
               Why we started
             </p>
@@ -138,23 +136,23 @@ export default function AboutPage() {
 
           {/* Right */}
           <div className="relative">
-            <div className="absolute -left-8 top-0 hidden h-full w-px bg-[#061A40]/10 lg:block" />
+            <div className="absolute -left-8 top-0 hidden h-full w-px bg-[#141B2A]/10 lg:block" />
 
-            <p className="text-xl font-medium leading-8 text-[#061A40]/80 sm:text-2xl sm:leading-10">
+            <p className="text-xl font-medium leading-8 text-[#141B2A]/80 sm:text-2xl sm:leading-10">
               Salesforce Campus Club began as a way to make sense of Salesforce&apos;s
               fast-moving AI ecosystem together, instead of everyone figuring
               it out alone through scattered Trailhead modules and YouTube
               tutorials.
             </p>
 
-            <p className="mt-7 max-w-3xl text-base leading-8 text-[#061A40]/55">
+            <p className="mt-7 max-w-3xl text-base leading-8 text-[#141B2A]/55">
               What started as shared learning became much more than meeting
               up. We started running workshops, hosting hackathons, organizing
               events, working on collaborative projects, swapping
               certification notes and experimenting with Agentforce.
             </p>
 
-            <p className="mt-5 max-w-3xl text-base leading-8 text-[#061A40]/55">
+            <p className="mt-5 max-w-3xl text-base leading-8 text-[#141B2A]/55">
               Sometimes that even means arguing about the best way to structure
               a Flow.
             </p>
@@ -164,7 +162,7 @@ export default function AboutPage() {
               {["TRAILHEAD", "SALESFORCE", "AI", "AGENTFORCE"].map((item) => (
                 <span
                   key={item}
-                  className="rounded-full border border-[#061A40]/10 bg-white px-4 py-2 text-[9px] font-semibold tracking-[0.2em] text-[#061A40]/50"
+                  className="rounded-full border border-[#141B2A]/10 bg-white px-4 py-2 text-[9px] font-semibold tracking-[0.2em] text-[#141B2A]/50"
                 >
                   {item}
                 </span>
@@ -177,7 +175,7 @@ export default function AboutPage() {
       {/* =====================================================
           WHAT WE DO
       ===================================================== */}
-      <section className="relative overflow-hidden bg-[#050B18] px-6 py-24 text-white sm:px-10 lg:px-16 lg:py-32">
+      <section className="relative overflow-hidden bg-[#0A0F1D] px-6 py-24 text-white sm:px-10 lg:px-16 lg:py-32">
         {/* Grid */}
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.035]"
@@ -192,16 +190,16 @@ export default function AboutPage() {
 
         <div className="relative mx-auto max-w-[1500px]">
           {/* Heading */}
-          <div className="mb-14 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+          <div data-reveal className="mb-14 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
             <div>
-              <p className="mb-5 text-[9px] font-semibold uppercase tracking-[0.35em] text-[#69D7FF]">
+              <p className="mb-5 text-[9px] font-semibold uppercase tracking-[0.35em] text-[#8FB8EE]">
                 What we do
               </p>
 
               <h2 className="text-6xl font-black leading-[0.84] tracking-[-0.07em] sm:text-8xl lg:text-[7vw]">
                 MORE THAN
                 <br />
-                <span className="bg-gradient-to-r from-[#69D7FF] to-[#8B5CF6] bg-clip-text pb-2 pr-3 text-transparent">
+                <span className="text-[#8FB8EE] pb-2 pr-3">
                   MEETUPS.
                 </span>
               </h2>
@@ -214,7 +212,7 @@ export default function AboutPage() {
           </div>
 
           {/* Activity grid */}
-          <div className="grid border-l border-t border-white/10 sm:grid-cols-2 lg:grid-cols-3">
+          <div data-reveal className="grid border-l border-t border-white/10 sm:grid-cols-2 lg:grid-cols-3">
             {activities.map((activity) => (
               <div
                 key={activity.number}
@@ -247,16 +245,16 @@ export default function AboutPage() {
       {/* =====================================================
           WHO WE ARE
       ===================================================== */}
-      <section className="relative overflow-hidden bg-[#F4FAFF] px-6 py-24 sm:px-10 lg:px-16 lg:py-32">
+      <section className="relative overflow-hidden bg-[#F7F4EE] px-6 py-24 sm:px-10 lg:px-16 lg:py-32">
         <div className="mx-auto grid max-w-[1500px] gap-16 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
           {/* Character */}
           <div className="relative flex min-h-[420px] items-center justify-center">
-            <div className="absolute h-[330px] w-[330px] rounded-full bg-[#00A1E0]/10 blur-[90px]" />
+            
 
             <div className="absolute h-[330px] w-[330px] rounded-full border border-[#0B5CAB]/10 bg-white/50 sm:h-[380px] sm:w-[380px]" />
 
             <Image
-              src="/images/Astro.png"
+              src="/images/Astro.webp"
               alt="Astro"
               width={500}
               height={500}
@@ -274,7 +272,7 @@ export default function AboutPage() {
           </div>
 
           {/* Text */}
-          <div>
+          <div data-reveal>
             <p className="mb-5 text-[9px] font-semibold uppercase tracking-[0.35em] text-[#0B5CAB]">
               Who&apos;s here
             </p>
@@ -285,14 +283,14 @@ export default function AboutPage() {
               <span className="text-[#0B5CAB]">REASONS.</span>
             </h2>
 
-            <p className="mt-8 max-w-2xl text-base leading-8 text-[#061A40]/55 sm:text-lg">
+            <p className="mt-8 max-w-2xl text-base leading-8 text-[#141B2A]/55 sm:text-lg">
               Some of us are chasing certifications. Some just want to build
               something cool for a resume or ship a project we can actually
               point to. A few are genuinely obsessed with where AI agents are
               headed.
             </p>
 
-            <p className="mt-5 max-w-2xl text-base leading-8 text-[#061A40]/55 sm:text-lg">
+            <p className="mt-5 max-w-2xl text-base leading-8 text-[#141B2A]/55 sm:text-lg">
               All of that is welcome here. You don&apos;t need to know what a
               Flow is to get involved.
             </p>
@@ -301,7 +299,7 @@ export default function AboutPage() {
               {memberTypes.map((type) => (
                 <span
                   key={type}
-                  className="rounded-full border border-[#061A40]/10 bg-white px-4 py-2 text-[9px] font-semibold tracking-[0.18em] text-[#061A40]/50"
+                  className="rounded-full border border-[#141B2A]/10 bg-white px-4 py-2 text-[9px] font-semibold tracking-[0.18em] text-[#141B2A]/50"
                 >
                   {type}
                 </span>
@@ -327,10 +325,7 @@ export default function AboutPage() {
           }}
         />
 
-        {/* Glow */}
-        <div className="pointer-events-none absolute -right-40 top-1/2 h-[500px] w-[500px] -translate-y-1/2 rounded-full bg-[#8B5CF6]/30 blur-[130px]" />
-
-        <div className="relative mx-auto max-w-[1250px] text-center">
+        <div data-reveal className="relative mx-auto max-w-[1250px] text-center">
           <p className="text-[9px] font-semibold uppercase tracking-[0.35em] text-white/60">
             Why we keep going
           </p>
@@ -339,7 +334,7 @@ export default function AboutPage() {
             WE LEARN
             <br />
 
-            <span className="bg-gradient-to-r from-white via-[#69D7FF] to-[#C4B5FD] bg-clip-text pb-3 pr-4 text-transparent">
+            <span className="text-[#8FB8EE] pb-3 pr-4">
               FASTER TOGETHER.
             </span>
           </h2>
@@ -355,8 +350,8 @@ export default function AboutPage() {
       {/* =====================================================
           CTA
       ===================================================== */}
-      <section className="relative overflow-hidden bg-[#F4FAFF] px-6 py-24 sm:px-10 lg:px-16 lg:py-28">
-        <div className="mx-auto flex max-w-[1200px] flex-col items-center text-center">
+      <section className="relative overflow-hidden bg-[#F7F4EE] px-6 py-24 sm:px-10 lg:px-16 lg:py-28">
+        <div data-reveal className="mx-auto flex max-w-[1200px] flex-col items-center text-center">
           <p className="text-[9px] font-semibold uppercase tracking-[0.35em] text-[#0B5CAB]">
             Curious?
           </p>
@@ -365,12 +360,12 @@ export default function AboutPage() {
             COME
             <br />
 
-            <span className="bg-gradient-to-r from-[#0B5CAB] via-[#00A1E0] to-[#8B5CF6] bg-clip-text pb-3 pr-3 text-transparent">
+            <span className="text-[#1E4E9C] pb-3 pr-3">
               FIND US.
             </span>
           </h2>
 
-          <p className="mt-8 max-w-xl text-base leading-7 text-[#061A40]/50 sm:text-lg">
+          <p className="mt-8 max-w-xl text-base leading-7 text-[#141B2A]/50 sm:text-lg">
             Curious about Salesforce, AI agents, or just want to hang out with
             people building things?
           </p>
@@ -381,10 +376,11 @@ export default function AboutPage() {
               group
               mt-8
               inline-flex
+              min-h-11
               items-center
               gap-4
               rounded-full
-              bg-[#061A40]
+              bg-[#141B2A]
               px-7
               py-4
               text-sm

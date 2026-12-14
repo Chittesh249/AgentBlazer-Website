@@ -3,6 +3,7 @@
 
 import SiteHeader from "@/components/header/SiteHeader";
 import Footer from "@/components/footer/Footer";
+import RevealDriver from "@/components/parallax/RevealDriver";
 
 const reasons = [
   {
@@ -56,14 +57,15 @@ const steps = [
 
 export default function JoinPage() {
   return (
-    <main className="overflow-hidden bg-[#F4FAFF] text-[#061A40]">
+    <main className="overflow-hidden bg-[#F7F4EE] text-[#141B2A]">
+      <RevealDriver />
       <SiteHeader />
 
       {/* =====================================================
           HERO
       ===================================================== */}
 
-      <section className="relative min-h-[82vh] overflow-hidden bg-[#050B18] text-white">
+      <section className="relative min-h-[82vh] overflow-hidden bg-[#0A0F1D] text-white">
 
         {/* Grid */}
 
@@ -78,20 +80,13 @@ export default function JoinPage() {
           }}
         />
 
-        {/* Glows */}
-
-        <div className="pointer-events-none absolute -right-40 -top-40 h-[650px] w-[650px] rounded-full bg-[#0066FF]/20 blur-[150px]" />
-
-        <div className="pointer-events-none absolute -bottom-60 -left-40 h-[550px] w-[550px] rounded-full bg-[#00A1E0]/15 blur-[150px]" />
-
-
         <div className="relative mx-auto flex min-h-[82vh] max-w-[1500px] flex-col justify-end px-6 pb-16 pt-32 sm:px-10 sm:pb-20 lg:px-16 lg:pb-24">
 
           {/* Label */}
 
           <div className="mb-7 flex items-center gap-3">
 
-            <span className="h-px w-10 bg-[#00A1E0]" />
+            <span className="h-px w-10 bg-[#4A90D9]" />
 
             <span className="text-[9px] uppercase tracking-[0.35em] text-white/40 sm:text-[10px]">
               Salesforce Campus Club Recruitment
@@ -103,20 +98,21 @@ export default function JoinPage() {
           {/* Heading */}
 
           <h1
+            data-reveal
             className="
-              text-[17vw]
+              text-[16vw]
               font-black
               leading-[0.78]
               tracking-[-0.08em]
-              sm:text-[14vw]
-              lg:text-[10vw]
+              sm:text-[12vw]
+              lg:text-[9vw]
             "
           >
             BE PART
 
             <br />
 
-            <span className="bg-gradient-to-r from-white via-[#69D7FF] to-[#8B5CF6] bg-clip-text pb-3 pr-4 text-transparent">
+            <span className="text-[#8FB8EE] pb-3 pr-4">
               OF WHAT&apos;S
             </span>
 
@@ -151,13 +147,13 @@ export default function JoinPage() {
           WHY JOIN
       ===================================================== */}
 
-      <section className="bg-[#F4FAFF] px-6 py-20 sm:px-10 lg:px-16 lg:py-28">
+      <section className="bg-[#F7F4EE] px-6 py-20 sm:px-10 lg:px-16 lg:py-28">
 
         <div className="mx-auto max-w-[1500px]">
 
           {/* Header */}
 
-          <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
+          <div data-reveal className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
 
             <div>
 
@@ -177,7 +173,7 @@ export default function JoinPage() {
             </div>
 
 
-            <p className="max-w-xl text-base leading-8 text-[#061A40]/55 sm:text-lg">
+            <p className="max-w-xl text-base leading-8 text-[#141B2A]/55 sm:text-lg">
               There is no single reason to join. Some people come to learn,
               some to build, some to compete and some simply want to meet
               people who are excited about the same things.
@@ -188,7 +184,7 @@ export default function JoinPage() {
 
           {/* Reasons */}
 
-          <div className="mt-14 grid border-l border-t border-[#061A40]/10 sm:grid-cols-2 lg:grid-cols-4">
+          <div data-reveal className="mt-14 grid border-l border-t border-[#141B2A]/10 sm:grid-cols-2 lg:grid-cols-4">
 
             {reasons.map((reason) => (
 
@@ -199,7 +195,7 @@ export default function JoinPage() {
                   min-h-[310px]
                   border-b
                   border-r
-                  border-[#061A40]/10
+                  border-[#141B2A]/10
                   bg-white/30
                   p-7
                   transition
@@ -211,7 +207,7 @@ export default function JoinPage() {
 
                 <div className="flex items-start justify-between">
 
-                  <span className="text-[9px] font-semibold tracking-[0.2em] text-[#061A40]/20">
+                  <span className="text-[9px] font-semibold tracking-[0.2em] text-[#141B2A]/20">
                     {reason.number}
                   </span>
 
@@ -224,10 +220,10 @@ export default function JoinPage() {
 
                 <h3 className="mt-20 text-3xl font-black tracking-[-0.05em] sm:text-4xl">
                   {reason.title}
-                  <span className="text-[#061A40]/15">.</span>
+                  <span className="text-[#141B2A]/15">.</span>
                 </h3>
 
-                <p className="mt-4 text-sm leading-6 text-[#061A40]/45">
+                <p className="mt-4 text-sm leading-6 text-[#141B2A]/45">
                   {reason.description}
                 </p>
 
@@ -246,7 +242,7 @@ export default function JoinPage() {
           WHO CAN JOIN
       ===================================================== */}
 
-      <section className="relative overflow-hidden bg-[#061226] px-6 py-24 text-white sm:px-10 lg:px-16 lg:py-32">
+      <section className="relative overflow-hidden bg-[#0D1526] px-6 py-24 text-white sm:px-10 lg:px-16 lg:py-32">
 
         {/* Grid */}
 
@@ -263,12 +259,13 @@ export default function JoinPage() {
 
         <div className="relative mx-auto max-w-[1400px]">
 
-          <p className="text-[9px] font-semibold uppercase tracking-[0.35em] text-[#69D7FF]">
+          <p className="text-[9px] font-semibold uppercase tracking-[0.35em] text-[#8FB8EE]">
             Everyone is welcome
           </p>
 
 
           <h2
+            data-reveal
             className="
               mt-6
               text-6xl
@@ -282,7 +279,7 @@ export default function JoinPage() {
             YOU DON&apos;T
             <br />
 
-            <span className="bg-gradient-to-r from-[#69D7FF] to-[#8B5CF6] bg-clip-text pb-3 pr-4 text-transparent">
+            <span className="text-[#8FB8EE] pb-3 pr-4">
               NEED TO KNOW IT ALL.
             </span>
           </h2>
@@ -347,11 +344,11 @@ export default function JoinPage() {
           HOW TO JOIN
       ===================================================== */}
 
-      <section className="bg-[#F4FAFF] px-6 py-20 sm:px-10 lg:px-16 lg:py-28">
+      <section className="bg-[#F7F4EE] px-6 py-20 sm:px-10 lg:px-16 lg:py-28">
 
         <div className="mx-auto max-w-[1500px]">
 
-          <div className="mb-12">
+          <div data-reveal className="mb-12">
 
             <p className="text-[9px] font-semibold uppercase tracking-[0.35em] text-[#0B5CAB]">
               Getting started
@@ -371,7 +368,7 @@ export default function JoinPage() {
 
           {/* Steps */}
 
-          <div className="border-l border-t border-[#061A40]/10">
+          <div data-reveal className="border-l border-t border-[#141B2A]/10">
 
             {steps.map((step) => (
 
@@ -383,7 +380,7 @@ export default function JoinPage() {
                   gap-6
                   border-b
                   border-r
-                  border-[#061A40]/10
+                  border-[#141B2A]/10
                   p-7
                   transition
                   duration-300
@@ -402,7 +399,7 @@ export default function JoinPage() {
                   {step.title}
                 </h3>
 
-                <p className="max-w-xl text-sm leading-6 text-[#061A40]/45">
+                <p className="max-w-xl text-sm leading-6 text-[#141B2A]/45">
                   {step.description}
                 </p>
 
@@ -440,12 +437,7 @@ export default function JoinPage() {
         />
 
 
-        {/* Glow */}
-
-        <div className="pointer-events-none absolute -right-40 top-1/2 h-[500px] w-[500px] -translate-y-1/2 rounded-full bg-[#8B5CF6]/30 blur-[130px]" />
-
-
-        <div className="relative mx-auto max-w-4xl text-center">
+        <div data-reveal className="relative mx-auto max-w-4xl text-center">
 
           <p className="text-[9px] uppercase tracking-[0.35em] text-white/60">
             Recruitment currently open
@@ -466,7 +458,7 @@ export default function JoinPage() {
             READY TO
             <br />
 
-            <span className="bg-gradient-to-r from-white to-[#BDEFFF] bg-clip-text pb-3 pr-4 text-transparent">
+            <span className="text-white pb-3 pr-4">
               JOIN US?
             </span>
           </h2>
@@ -487,6 +479,7 @@ export default function JoinPage() {
               group
               mt-9
               inline-flex
+              min-h-11
               items-center
               gap-4
               rounded-full
@@ -495,7 +488,7 @@ export default function JoinPage() {
               py-4
               text-sm
               font-bold
-              text-[#061A40]
+              text-[#141B2A]
               transition
               duration-300
               hover:-translate-y-1
