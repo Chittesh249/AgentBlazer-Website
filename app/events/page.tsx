@@ -13,6 +13,7 @@ const events = [
     title: "Agentforce Workshop",
     description:
       "Hands-on sessions exploring Salesforce, Agentforce and AI-powered development.",
+    accent: "#69D7FF",
     featured: true,
   },
   {
@@ -21,6 +22,7 @@ const events = [
     title: "Build Sessions",
     description:
       "Turn ideas into working projects through experimentation and collaboration.",
+    accent: "#8B5CF6",
     featured: false,
   },
   {
@@ -29,6 +31,7 @@ const events = [
     title: "Community Meetups",
     description:
       "Learn together, exchange ideas and meet people building with technology.",
+    accent: "rgba(255,255,255,0.2)",
     featured: false,
   },
   {
@@ -37,6 +40,7 @@ const events = [
     title: "Hackathons",
     description:
       "Team up, solve challenges and turn ambitious ideas into working prototypes.",
+    accent: "#00A1E0",
     featured: false,
   },
 ];
@@ -138,6 +142,8 @@ export default function EventsPage() {
               {filters.map((filter) => (
                 <button
                   key={filter}
+                  type="button"
+                  aria-pressed={activeFilter === filter}
                   onClick={() => setActiveFilter(filter)}
                   className={`
                     rounded-full
@@ -149,6 +155,11 @@ export default function EventsPage() {
                     tracking-[0.18em]
                     transition
                     duration-300
+                    focus-visible:outline-none
+                    focus-visible:ring-2
+                    focus-visible:ring-[#69D7FF]
+                    focus-visible:ring-offset-2
+                    focus-visible:ring-offset-[#061226]
                     ${
                       activeFilter === filter
                         ? "border-[#69D7FF]/50 bg-[#00A1E0]/10 text-[#69D7FF]"
@@ -186,7 +197,10 @@ export default function EventsPage() {
                   "
                 >
                   {/* Accent */}
-                  <div className="absolute left-0 right-0 top-0 h-px bg-[#69D7FF]" />
+                  <div
+                    className="absolute left-0 right-0 top-0 h-px"
+                    style={{ backgroundColor: event.accent }}
+                  />
 
                   {/* Glow */}
                   <div className="absolute -right-32 -top-32 h-[450px] w-[450px] rounded-full bg-[#00A1E0]/10 blur-[100px] transition duration-700 group-hover:bg-[#00A1E0]/15" />
@@ -203,37 +217,18 @@ export default function EventsPage() {
                     </div>
 
                     <div>
-                      <h3 className="max-w-5xl text-[clamp(1.8rem,8vw,3rem)] font-black leading-[0.9] tracking-[-0.06em] sm:text-6xl lg:text-[5.5vw]">
-                        AGENTFORCE
+                      <h3 className="max-w-5xl text-[clamp(1.8rem,8vw,3rem)] font-black uppercase leading-[0.9] tracking-[-0.06em] sm:text-6xl lg:text-[5.5vw]">
+                        {event.title.split(" ").slice(0, -1).join(" ")}
                         <br />
-                        <span className="text-white/20">WORKSHOP.</span>
+                        <span className="text-white/20">
+                          {event.title.split(" ").slice(-1).join(" ")}.
+                        </span>
                       </h3>
 
-                      <div className="mt-6 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+                      <div className="mt-6">
                         <p className="max-w-xl text-sm leading-6 text-white/40 sm:text-base">
                           {event.description}
                         </p>
-
-                        <button
-                          className="
-                            flex
-                            h-12
-                            w-12
-                            shrink-0
-                            items-center
-                            justify-center
-                            rounded-full
-                            border
-                            border-white/10
-                            text-white/40
-                            transition
-                            duration-300
-                            group-hover:border-[#69D7FF]/40
-                            group-hover:text-[#69D7FF]
-                          "
-                        >
-                          →
-                        </button>
                       </div>
                     </div>
                   </div>
@@ -267,20 +262,8 @@ export default function EventsPage() {
                 >
                   {/* Accent */}
                   <div
-                    className={`
-                      absolute
-                      left-0
-                      right-0
-                      top-0
-                      h-px
-                      ${
-                        event.category === "BUILD"
-                          ? "bg-[#8B5CF6]"
-                          : event.category === "COMPETE"
-                            ? "bg-[#00A1E0]"
-                            : "bg-white/20"
-                      }
-                    `}
+                    className="absolute left-0 right-0 top-0 h-px"
+                    style={{ backgroundColor: event.accent }}
                   />
 
                   <div className="flex h-full min-h-[280px] flex-col justify-between p-7 sm:p-9">
@@ -307,10 +290,6 @@ export default function EventsPage() {
                     <div className="mt-8 flex items-center justify-between">
                       <span className="text-[8px] uppercase tracking-[0.25em] text-[#69D7FF]/50">
                         SALESFORCE CAMPUS CLUB
-                      </span>
-
-                      <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-white/40 transition duration-300 group-hover:border-[#69D7FF]/40 group-hover:text-[#69D7FF]">
-                        →
                       </span>
                     </div>
                   </div>
@@ -353,7 +332,7 @@ export default function EventsPage() {
 
           <Link
             href="https://forms.cloud.microsoft/r/uayWukJAGZ" target="_blank" rel="noopener noreferrer"
-            className="mt-7 inline-flex items-center gap-4 rounded-full bg-white px-7 py-3.5 text-sm font-bold text-[#061A40] transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+            className="mt-7 inline-flex items-center gap-4 rounded-full bg-white px-7 py-4 text-sm font-bold text-[#061A40] transition duration-300 hover:-translate-y-1 hover:shadow-xl"
           >
             JOIN SALESFORCE CAMPUS CLUB
             <span>→</span>
