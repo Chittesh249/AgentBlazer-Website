@@ -14,7 +14,7 @@ const team = [
     description:
       "Guides the club's direction, brings people together and keeps the community moving forward.",
     accent: "from-[#69D7FF] to-[#00A1E0]",
-    image: "/images/Astro.png",
+    image: "/images/club logo.jpg",
   },
   {
     number: "02",
@@ -22,7 +22,7 @@ const team = [
     description:
       "Supports the club's vision and helps turn ideas, plans and activities into action.",
     accent: "from-[#00A1E0] to-[#8B5CF6]",
-    image: "/images/Einstein.png",
+    image: "/images/club logo.jpg",
   },
   {
     number: "03",
@@ -30,7 +30,7 @@ const team = [
     description:
       "Keeps communication, coordination and the day-to-day rhythm of the club organized.",
     accent: "from-[#69D7FF] to-[#8B5CF6]",
-    image: "/images/Appy.png",
+    image: "/images/club logo.jpg",
   },
   {
     number: "04",
@@ -38,7 +38,7 @@ const team = [
     description:
       "Works alongside the team to coordinate activities, information and community initiatives.",
     accent: "from-[#00A1E0] to-[#69D7FF]",
-    image: "/images/Ruth.png",
+    image: "/images/club logo.jpg",
   },
   {
     number: "05",
@@ -46,7 +46,7 @@ const team = [
     description:
       "Drives technical exploration, builds and hands-on learning across Salesforce, AI and emerging technologies.",
     accent: "from-[#8B5CF6] to-[#69D7FF]",
-    image: "/images/Codey.png",
+    image: "/images/club logo.jpg",
   },
   {
     number: "06",
@@ -54,7 +54,7 @@ const team = [
     description:
       "Helps the community discover useful learning resources, certifications, tools and opportunities.",
     accent: "from-[#0B5CAB] to-[#8B5CF6]",
-    image: "/images/Astro.png",
+    image: "/images/club logo.jpg",
   },
   {
     number: "07",
@@ -62,7 +62,7 @@ const team = [
     description:
       "Helps Salesforce Campus Club connect with the wider community through communication, outreach and collaborations.",
     accent: "from-[#0B5CAB] to-[#8B5CF6]",
-    image: "/images/Einstein.png",
+    image: "/images/club logo.jpg",
   },
 ];
 
@@ -255,7 +255,7 @@ export default function TeamPage() {
                 <div className="mt-10 flex h-20 w-20 items-center justify-center overflow-hidden rounded-full border border-[#0B5CAB]/10 bg-white">
                   <Image
                     src={member.image}
-                    alt={`${member.role} role illustration`}
+                    alt="Salesforce Campus Club logo"
                     width={80}
                     height={80}
                     className="h-full w-full object-contain p-1.5"
@@ -496,7 +496,7 @@ export default function TeamPage() {
               <div className="mx-auto flex h-44 w-44 items-center justify-center overflow-hidden rounded-full border border-[#0B5CAB]/10 bg-white">
                 <Image
                   src={selectedMember.image}
-                  alt={`${selectedMember.role} role illustration`}
+                  alt="Salesforce Campus Club logo"
                   width={176}
                   height={176}
                   className="h-full w-full object-contain p-3"
