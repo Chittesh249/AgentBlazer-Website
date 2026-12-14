@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 import SiteHeader from "@/components/header/SiteHeader";
 import Footer from "@/components/footer/Footer";
@@ -13,7 +13,7 @@ const team = [
     role: "PRESIDENT",
     description:
       "Guides the club's direction, brings people together and keeps the community moving forward.",
-    accent: "from-[#69D7FF] to-[#00A1E0]",
+    accent: "#69D7FF",
     image: "/images/club logo.jpg",
   },
   {
@@ -21,7 +21,7 @@ const team = [
     role: "VICE PRESIDENT",
     description:
       "Supports the club's vision and helps turn ideas, plans and activities into action.",
-    accent: "from-[#00A1E0] to-[#8B5CF6]",
+    accent: "#00A1E0",
     image: "/images/club logo.jpg",
   },
   {
@@ -29,7 +29,7 @@ const team = [
     role: "SECRETARY",
     description:
       "Keeps communication, coordination and the day-to-day rhythm of the club organized.",
-    accent: "from-[#69D7FF] to-[#8B5CF6]",
+    accent: "#69D7FF",
     image: "/images/club logo.jpg",
   },
   {
@@ -37,7 +37,7 @@ const team = [
     role: "SECRETARY",
     description:
       "Works alongside the team to coordinate activities, information and community initiatives.",
-    accent: "from-[#00A1E0] to-[#69D7FF]",
+    accent: "#00A1E0",
     image: "/images/club logo.jpg",
   },
   {
@@ -45,7 +45,7 @@ const team = [
     role: "TECH LEAD",
     description:
       "Drives technical exploration, builds and hands-on learning across Salesforce, AI and emerging technologies.",
-    accent: "from-[#8B5CF6] to-[#69D7FF]",
+    accent: "#8B5CF6",
     image: "/images/club logo.jpg",
   },
   {
@@ -53,7 +53,7 @@ const team = [
     role: "RESOURCE HEAD",
     description:
       "Helps the community discover useful learning resources, certifications, tools and opportunities.",
-    accent: "from-[#0B5CAB] to-[#8B5CF6]",
+    accent: "#0B5CAB",
     image: "/images/club logo.jpg",
   },
   {
@@ -61,67 +61,160 @@ const team = [
     role: "PUBLIC RELATION HEAD",
     description:
       "Helps Salesforce Campus Club connect with the wider community through communication, outreach and collaborations.",
-    accent: "from-[#0B5CAB] to-[#8B5CF6]",
+    accent: "#0B5CAB",
     image: "/images/club logo.jpg",
   },
 ];
 
-type TeamMember = (typeof team)[number];
-
 export default function TeamPage() {
-  const [selectedMember, setSelectedMember] = useState<TeamMember | null>(null);
-  const triggerRef = useRef<HTMLButtonElement | null>(null);
-  const closeRef = useRef<HTMLButtonElement | null>(null);
-  const dialogRef = useRef<HTMLDivElement | null>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [mouseParallax, setMouseParallax] = useState({ x: 0, y: 0 });
+  const reducedMotion = useSyncExternalStore(
+    (onChange) => {
+      const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+      media.addEventListener("change", onChange);
+      return () => media.removeEventListener("change", onChange);
+    },
+    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    () => false,
+  );
+  const heroGlowARef = useRef<HTMLDivElement | null>(null);
+  const heroGlowBRef = useRef<HTMLDivElement | null>(null);
+  const heroContentRef = useRef<HTMLDivElement | null>(null);
+  const philosophyBgRef = useRef<HTMLDivElement | null>(null);
+  const leadershipGlowARef = useRef<HTMLDivElement | null>(null);
+  const leadershipGlowBRef = useRef<HTMLDivElement | null>(null);
+  const ctaGlowRef = useRef<HTMLDivElement | null>(null);
+  const storyRef = useRef<HTMLDivElement | null>(null);
+  const panelRef = useRef<HTMLDivElement | null>(null);
+  const visualRef = useRef<HTMLDivElement | null>(null);
+  const detailRef = useRef<HTMLDivElement | null>(null);
+  const cardLabelRef = useRef<HTMLParagraphElement | null>(null);
+  const hintRef = useRef<HTMLParagraphElement | null>(null);
+  const prevIndexRef = useRef(0);
 
-  const closeModal = useCallback(() => {
-    setSelectedMember(null);
-    triggerRef.current?.focus();
-  }, []);
-
+  // Scroll: hero/glow parallax + Apple-style scroll story through each role.
+  // Direct DOM transforms in rAF, no re-renders except active member index.
   useEffect(() => {
-    if (!selectedMember) return;
-
-    closeRef.current?.focus();
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        closeModal();
-        return;
-      }
-
-      if (event.key === "Tab" && dialogRef.current) {
-        const focusable = dialogRef.current.querySelectorAll<HTMLElement>(
-          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
-        );
-        if (focusable.length === 0) return;
-
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-
-        if (event.shiftKey && document.activeElement === first) {
-          event.preventDefault();
-          last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-          event.preventDefault();
-          first.focus();
+    let raf = 0;
+    const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
+    const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
+    const update = () => {
+      raf = 0;
+      if (!reducedMotion) {
+        const y = window.scrollY;
+        if (heroGlowARef.current) heroGlowARef.current.style.transform = `translateY(${y * 0.35}px)`;
+        if (heroGlowBRef.current) heroGlowBRef.current.style.transform = `translateY(${y * 0.55}px)`;
+        if (heroContentRef.current) {
+          heroContentRef.current.style.transform = `translateY(${y * 0.18}px)`;
+          heroContentRef.current.style.opacity = `${Math.max(0, 1 - y / 900)}`;
+        }
+        const drift = (ref: React.RefObject<HTMLDivElement | null>, factor: number) => {
+          const el = ref.current;
+          if (!el?.parentElement) return;
+          const r = el.parentElement.getBoundingClientRect();
+          const progress = (window.innerHeight - r.top) / (window.innerHeight + r.height);
+          el.style.transform = `translateY(${((progress - 0.5) * factor).toFixed(1)}px)`;
+        };
+        drift(leadershipGlowARef, -120);
+        drift(leadershipGlowBRef, 90);
+        drift(ctaGlowRef, -100);
+        if (philosophyBgRef.current) {
+          const rect = philosophyBgRef.current.parentElement?.getBoundingClientRect();
+          if (rect) {
+            const progress = (window.innerHeight - rect.top) / (window.innerHeight + rect.height);
+            philosophyBgRef.current.style.transform = `translateY(${(progress - 0.5) * -60}px)`;
+          }
         }
       }
+
+      // Scroll story: card -> grow into detail -> next role.
+      const story = storyRef.current;
+      if (!story) return;
+      const rect = story.getBoundingClientRect();
+      const total = story.offsetHeight - window.innerHeight;
+      const progress = total > 0 ? clamp01(-rect.top / total) : 0;
+      const segment = progress * team.length;
+      const idx = Math.min(team.length - 1, Math.floor(segment));
+      const p = idx === team.length - 1 && progress >= 1 ? 1 : segment - idx;
+      if (idx !== prevIndexRef.current) {
+        prevIndexRef.current = idx;
+        setActiveIndex(idx);
+      }
+      if (reducedMotion) return;
+      const panel = panelRef.current;
+      const visual = visualRef.current;
+      const detail = detailRef.current;
+      const label = cardLabelRef.current;
+      const hint = hintRef.current;
+      if (!panel || !visual || !detail) return;
+      const detailP = easeOut(clamp01((p - 0.32) / 0.33));
+      const enterP = idx === 0 ? 1 : clamp01(p / 0.16);
+      const exitP = idx < team.length - 1 ? clamp01((p - 0.92) / 0.08) : 0;
+      const scale = (0.48 + 0.52 * easeOut(clamp01(p / 0.38))) * (1 - exitP * 0.04);
+      panel.style.transform = `scale(${scale.toFixed(4)})`;
+      panel.style.opacity = `${(enterP * (1 - exitP * 0.85)).toFixed(3)}`;
+      visual.style.transform = window.innerWidth >= 1024
+        ? `translateX(${((1 - detailP) * 215).toFixed(1)}px)`
+        : `translateY(${((1 - detailP) * 70).toFixed(1)}px)`;
+      detail.style.opacity = `${detailP.toFixed(3)}`;
+      detail.style.transform = window.innerWidth >= 1024
+        ? `translateX(${((1 - detailP) * 48).toFixed(1)}px)`
+        : `translateY(${((1 - detailP) * 24).toFixed(1)}px)`;
+      if (label) label.style.opacity = `${(1 - detailP).toFixed(3)}`;
+      if (hint) hint.style.opacity = idx === 0 && p < 0.35 ? `${(1 - p / 0.35).toFixed(3)}` : "0";
     };
-
-    document.addEventListener("keydown", handleKeyDown);
-
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
     return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
     };
-  }, [selectedMember, closeModal]);
+  }, [reducedMotion]);
+
+  const scrollToMember = useCallback(
+    (index: number) => {
+      const story = storyRef.current;
+      if (!story) return;
+      const start = story.getBoundingClientRect().top + window.scrollY;
+      const total = story.offsetHeight - window.innerHeight;
+      const y = start + (index / team.length) * total + total * 0.02;
+      window.scrollTo({ top: y, behavior: reducedMotion ? "auto" : "smooth" });
+    },
+    [reducedMotion],
+  );
+
+  const handlePanelMouseMove = (event: React.MouseEvent<HTMLDivElement>) => {
+    if (reducedMotion) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    setMouseParallax({
+      x: ((event.clientX - rect.left) / rect.width - 0.5) * 2,
+      y: ((event.clientY - rect.top) / rect.height - 0.5) * 2,
+    });
+  };
+
+  const activeMember = team[activeIndex];
 
   return (
-    <main className="overflow-hidden bg-[#050B18] text-white">
+    <main className="overflow-x-clip bg-[#050B18] text-white">
+      <style>{`
+        @keyframes team-detail-in { from { opacity: 0; transform: translateY(28px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        @keyframes team-image-grow { from { opacity: 0; transform: scale(0.55) translateY(40px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+        @keyframes team-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+        @keyframes team-text-in { from { opacity: 0; transform: translateX(32px); } to { opacity: 1; transform: translateX(0); } }
+        .team-detail-in { animation: team-detail-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+        .team-image-grow { animation: team-image-grow 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+        .team-float { animation: team-float 6s ease-in-out 0.8s infinite; }
+        .team-text-in { animation: team-text-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both; }
+        @media (prefers-reduced-motion: reduce) {
+          .team-detail-in, .team-image-grow, .team-float, .team-text-in { animation: none; }
+        }
+      `}</style>
       <SiteHeader />
 
       {/* =====================================================
@@ -140,11 +233,11 @@ export default function TeamPage() {
           }}
         />
 
-        {/* Glows */}
-        <div className="pointer-events-none absolute -right-40 -top-40 h-[650px] w-[650px] rounded-full bg-[#0066FF]/20 blur-[150px]" />
-        <div className="pointer-events-none absolute -bottom-60 -left-40 h-[550px] w-[550px] rounded-full bg-[#00A1E0]/15 blur-[150px]" />
+        {/* Glows (scroll parallax) */}
+        <div ref={heroGlowARef} className="pointer-events-none absolute -right-40 -top-40 h-[650px] w-[650px] rounded-full bg-[#0066FF]/20 blur-[150px] will-change-transform" />
+        <div ref={heroGlowBRef} className="pointer-events-none absolute -bottom-60 -left-40 h-[550px] w-[550px] rounded-full bg-[#00A1E0]/15 blur-[150px] will-change-transform" />
 
-        <div className="relative mx-auto flex min-h-[78vh] max-w-[1500px] flex-col justify-end px-6 pb-16 pt-32 sm:px-10 sm:pb-20 lg:px-16 lg:pb-24">
+        <div ref={heroContentRef} className="relative mx-auto flex min-h-[78vh] max-w-[1500px] flex-col justify-end px-6 pb-16 pt-32 will-change-transform sm:px-10 sm:pb-20 lg:px-16 lg:pb-24">
           {/* Label */}
           <div className="mb-7 flex items-center gap-3">
             <span className="h-px w-10 bg-[#00A1E0]" />
@@ -166,7 +259,7 @@ export default function TeamPage() {
           >
             THE
             <br />
-            <span className="bg-gradient-to-r from-white via-[#69D7FF] to-[#8B5CF6] bg-clip-text pb-3 pr-4 text-transparent">
+            <span className="pb-3 pr-4 text-[#69D7FF]">
               TEAM
             </span>
           </h1>
@@ -188,15 +281,15 @@ export default function TeamPage() {
       </section>
 
       {/* =====================================================
-          LEADERSHIP
+          TEAM SCROLL STORY
+          Scroll: card appears, expands into details, next role.
       ===================================================== */}
-      <section className="relative bg-[#F4FAFF] px-6 py-20 text-[#061A40] sm:px-10 lg:px-16 lg:py-28">
-        <div className="mx-auto max-w-[1500px]">
-          {/* Section heading */}
-          <div className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+      <section className="relative bg-[#F4FAFF] px-6 pt-20 text-[#061A40] sm:px-10 lg:px-16 lg:pt-28">
+        <div className="relative mx-auto max-w-[1500px]">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
               <p className="text-[9px] font-semibold uppercase tracking-[0.35em] text-[#0B5CAB]">
-                Salesforce Campus Club Leadership
+                Salesforce Campus Club
               </p>
 
               <h2 className="mt-4 text-6xl font-black leading-[0.84] tracking-[-0.07em] sm:text-8xl lg:text-[7vw]">
@@ -207,120 +300,124 @@ export default function TeamPage() {
             </div>
 
             <p className="max-w-sm text-sm leading-7 text-[#061A40]/45">
-              Our leadership team helps turn ideas into activities, resources
+              Our team helps turn ideas into activities, resources
               and experiences for the Salesforce Campus Club community.
+              Keep scrolling to meet each role.
             </p>
           </div>
+        </div>
 
-          {/* =================================================
-              TEAM GRID
-          ================================================= */}
-          <div className="grid border-l border-t border-[#061A40]/10 sm:grid-cols-2 lg:grid-cols-3">
-            {team.map((member) => (
-              <article
-                key={`${member.number}-${member.role}`}
-                className="
-                  group
-                  relative
-                  min-h-[350px]
-                  overflow-hidden
-                  border-b
-                  border-r
-                  border-[#061A40]/10
-                  bg-white/40
-                  p-7
-                  transition
-                  duration-500
-                  hover:bg-white
-                  sm:p-9
-                "
-              >
-                {/* Gradient line */}
-                <div
-                  className={`absolute left-0 right-0 top-0 h-[2px] bg-gradient-to-r ${member.accent}`}
-                />
+        <div ref={storyRef} className="relative" style={{ height: `${team.length * 100}vh` }}>
+          <div className="sticky top-0 flex h-screen items-center justify-center overflow-hidden">
+            <div ref={leadershipGlowARef} aria-hidden="true" className="pointer-events-none absolute -left-40 top-16 h-[480px] w-[480px] rounded-full bg-[#0B5CAB]/10 blur-[120px] will-change-transform" />
+            <div ref={leadershipGlowBRef} aria-hidden="true" className="pointer-events-none absolute -right-40 bottom-10 h-[520px] w-[520px] rounded-full bg-[#69D7FF]/15 blur-[120px] will-change-transform" />
 
-                {/* Number + role */}
-                <div className="flex items-start justify-between">
-                  <span className="text-[9px] font-semibold tracking-[0.2em] text-[#061A40]/20">
-                    {member.number}
-                  </span>
-
-                  <span className="text-[8px] font-semibold tracking-[0.3em] text-[#061A40]/35">
-                    LEADERSHIP
-                  </span>
-                </div>
-
-                {/* Illustration */}
-                <div className="mt-10 flex h-20 w-20 items-center justify-center overflow-hidden rounded-full border border-[#0B5CAB]/10 bg-white">
-                  <Image
-                    src={member.image}
-                    alt="Salesforce Campus Club logo"
-                    width={80}
-                    height={80}
-                    className="h-full w-full object-contain p-1.5"
-                  />
-                </div>
-
-                {/* Role */}
-                <div className="mt-8">
-                  <h3 className="text-3xl font-black tracking-[-0.05em] sm:text-4xl">
+            <div className="relative flex w-full max-w-[1220px] items-center justify-center gap-10">
+              {/* Role index (desktop) */}
+              <nav aria-label="Team roles" className="hidden w-60 shrink-0 flex-col gap-1 lg:flex">
+                {team.map((member, i) => (
+                  <button
+                    key={`${member.number}-${member.role}`}
+                    type="button"
+                    onClick={() => scrollToMember(i)}
+                    aria-current={i === activeIndex}
+                    className={`rounded-full px-4 py-2.5 text-left text-sm font-semibold transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B5CAB] ${
+                      i === activeIndex
+                        ? "bg-[#061A40] text-white"
+                        : "text-[#061A40]/40 hover:bg-white hover:text-[#061A40]"
+                    }`}
+                  >
                     {member.role}
-                    <span className="text-[#061A40]/15">.</span>
-                  </h3>
+                  </button>
+                ))}
+              </nav>
 
-                  <p className="mt-4 max-w-sm text-sm leading-6 text-[#061A40]/45">
-                    {member.description}
-                  </p>
+              {/* Card that expands into details */}
+              <div ref={panelRef} className="w-full max-w-[940px] will-change-transform">
+                <div className="grid overflow-hidden rounded-[28px] border border-[#061A40]/10 bg-white shadow-[0_24px_60px_rgba(6,26,64,0.12)] lg:grid-cols-[0.9fr_1.1fr]">
+                  {/* Visual: logo + role label (the card face) */}
+                  <div
+                    className="relative flex flex-col items-center justify-center bg-[#F4FAFF] p-8 sm:p-10"
+                    onMouseMove={handlePanelMouseMove}
+                    onMouseLeave={() => setMouseParallax({ x: 0, y: 0 })}
+                  >
+                    <div ref={visualRef} className="relative z-10 will-change-transform">
+                      <div
+                        className="transition-transform duration-300 ease-out"
+                        style={{ transform: `translate(${mouseParallax.x * 14}px, ${mouseParallax.y * 14}px)` }}
+                      >
+                        <div className={reducedMotion ? "" : "team-float"}>
+                          <div className="h-44 w-44 overflow-hidden rounded-full border border-[#061A40]/10 bg-white shadow-[0_20px_44px_rgba(6,26,64,0.18)] sm:h-72 sm:w-72">
+                            <Image
+                              src={activeMember.image}
+                              alt="Salesforce Campus Club logo"
+                              width={288}
+                              height={288}
+                              priority={activeIndex === 0}
+                              className="h-full w-full object-cover"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    <p
+                      ref={cardLabelRef}
+                      className={`relative z-10 mt-6 text-center text-2xl font-black tracking-[-0.04em] ${reducedMotion ? "opacity-0" : ""}`}
+                    >
+                      {activeMember.role}
+                      <span className="text-[#061A40]/15">.</span>
+                    </p>
+                    </div>
+                  </div>
+
+                  {/* Details revealed inside the card */}
+                  <div ref={detailRef} className="flex flex-col justify-center p-6 will-change-transform sm:p-10 lg:p-12">
+                    <span aria-hidden="true" className="h-1 w-12 rounded-full" style={{ backgroundColor: activeMember.accent }} />
+                    <p className="mt-5 text-[9px] font-semibold uppercase tracking-[0.35em] text-[#0B5CAB]">
+                      Salesforce Campus Club
+                    </p>
+                    <h3 className="mt-3 text-4xl font-black leading-[0.95] tracking-[-0.05em] sm:text-5xl">
+                      {activeMember.role}
+                      <span className="text-[#061A40]/15">.</span>
+                    </h3>
+                    <p className="mt-5 text-[9px] font-semibold uppercase tracking-[0.3em] text-[#061A40]/40">
+                      Responsibilities
+                    </p>
+                    <p className="mt-3 max-w-xl text-base leading-7 text-[#061A40]/65 sm:text-lg sm:leading-8">
+                      {activeMember.description}
+                    </p>
+                    <dl className="mt-8 border-t border-[#061A40]/10 pt-6 text-sm">
+                      <div>
+                        <dt className="text-[8px] font-semibold uppercase tracking-[0.25em] text-[#061A40]/35">Club</dt>
+                        <dd className="mt-1 font-semibold text-[#061A40]">Salesforce Campus Club</dd>
+                      </div>
+                    </dl>
+                  </div>
                 </div>
 
-                {/* View profile */}
-                <div className="absolute bottom-7 left-7 sm:bottom-9 sm:left-9">
-                  <span className="text-[8px] font-semibold uppercase tracking-[0.25em] text-[#0B5CAB]/50">
-                    View profile
-                  </span>
-                </div>
-
-                {/* Arrow */}
-                <div
-                  aria-hidden="true"
-                  className="
-                    absolute
-                    bottom-7
-                    right-7
-                    flex
-                    h-10
-                    w-10
-                    items-center
-                    justify-center
-                    rounded-full
-                    border
-                    border-[#061A40]/10
-                    text-[#061A40]/30
-                    transition
-                    duration-300
-                    group-hover:border-[#0B5CAB]/30
-                    group-hover:text-[#0B5CAB]
-                    sm:bottom-9
-                    sm:right-9
-                  "
+                <p
+                  ref={hintRef}
+                  className="mt-6 text-center text-[10px] font-semibold uppercase tracking-[0.3em] text-[#061A40]/40"
                 >
-                  →
-                </div>
+                  Keep scrolling to go inside the card
+                </p>
+              </div>
+            </div>
 
-                {/* Open profile */}
+            {/* Progress dots */}
+            <div className="absolute bottom-8 left-1/2 flex -translate-x-1/2 gap-2" role="tablist" aria-label="Team member progress">
+              {team.map((member, i) => (
                 <button
+                  key={`${member.number}-${member.role}`}
                   type="button"
-                  aria-haspopup="dialog"
-                  aria-label={`View ${member.role} profile`}
-                  onClick={(event) => {
-                    triggerRef.current = event.currentTarget;
-                    setSelectedMember(member);
-                  }}
-                  className="absolute inset-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0B5CAB]"
+                  onClick={() => scrollToMember(i)}
+                  aria-label={`Go to ${member.role}`}
+                  aria-current={i === activeIndex}
+                  className={`h-2 rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B5CAB] ${
+                    i === activeIndex ? "w-8 bg-[#0B5CAB]" : "w-2 bg-[#061A40]/20 hover:bg-[#061A40]/40"
+                  }`}
                 />
-              </article>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -329,9 +426,10 @@ export default function TeamPage() {
           TEAM PHILOSOPHY
       ===================================================== */}
       <section className="relative overflow-hidden bg-[#061226] px-6 py-24 text-white sm:px-10 lg:px-16 lg:py-32">
-        {/* Grid */}
+        {/* Grid (scroll parallax) */}
         <div
-          className="pointer-events-none absolute inset-0 opacity-[0.035]"
+          ref={philosophyBgRef}
+          className="pointer-events-none absolute inset-0 opacity-[0.035] will-change-transform"
           style={{
             backgroundImage: `
               linear-gradient(rgba(255,255,255,0.7) 1px, transparent 1px),
@@ -360,7 +458,7 @@ export default function TeamPage() {
           >
             NO ONE
             <br />
-            <span className="bg-gradient-to-r from-[#69D7FF] to-[#8B5CF6] bg-clip-text pb-3 pr-4 text-transparent">
+            <span className="pb-3 pr-4 text-[#69D7FF]">
               BUILDS ALONE.
             </span>
           </h2>
@@ -386,6 +484,7 @@ export default function TeamPage() {
           RECRUITMENT CTA
       ===================================================== */}
       <section className="relative overflow-hidden bg-[#0B5CAB] px-6 py-24 sm:px-10 lg:px-16 lg:py-28">
+        <div ref={ctaGlowRef} aria-hidden="true" className="pointer-events-none absolute -top-40 left-1/3 h-[560px] w-[560px] rounded-full bg-white/10 blur-[140px] will-change-transform" />
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.08]"
           style={{
@@ -415,7 +514,7 @@ export default function TeamPage() {
           >
             YOUR ROLE.
             <br />
-            <span className="bg-gradient-to-r from-white to-[#BDEFFF] bg-clip-text pb-3 pr-4 text-transparent">
+            <span className="pb-3 pr-4 text-[#BDEFFF]">
               YOUR IMPACT.
             </span>
           </h2>
@@ -461,71 +560,6 @@ export default function TeamPage() {
 
       <Footer />
 
-      {/* =====================================================
-          PROFILE MODAL
-      ===================================================== */}
-      {selectedMember && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#050B18]/80 p-4 backdrop-blur-sm sm:p-6"
-          onClick={(event) => {
-            if (event.target === event.currentTarget) closeModal();
-          }}
-        >
-          <div
-            ref={dialogRef}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="team-profile-title"
-            className="relative w-full max-w-xl overflow-hidden rounded-[26px] bg-[#F4FAFF] text-[#061A40] shadow-2xl"
-          >
-            <div
-              className={`absolute left-0 right-0 top-0 h-[3px] bg-gradient-to-r ${selectedMember.accent}`}
-            />
-
-            <button
-              ref={closeRef}
-              type="button"
-              onClick={closeModal}
-              aria-label="Close profile"
-              className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full border border-[#061A40]/10 bg-white text-lg text-[#061A40]/60 transition hover:border-[#0B5CAB]/30 hover:text-[#0B5CAB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B5CAB]"
-            >
-              <span aria-hidden="true">×</span>
-            </button>
-
-            <div className="p-7 pt-10 text-center sm:p-10 sm:pt-12">
-              <div className="mx-auto flex h-44 w-44 items-center justify-center overflow-hidden rounded-full border border-[#0B5CAB]/10 bg-white">
-                <Image
-                  src={selectedMember.image}
-                  alt="Salesforce Campus Club logo"
-                  width={176}
-                  height={176}
-                  className="h-full w-full object-contain p-3"
-                />
-              </div>
-
-              <p className="mt-6 text-[9px] font-semibold uppercase tracking-[0.35em] text-[#0B5CAB]">
-                {selectedMember.number} — Leadership
-              </p>
-
-              <h2
-                id="team-profile-title"
-                className="mt-3 text-4xl font-black tracking-[-0.05em] sm:text-5xl"
-              >
-                {selectedMember.role}
-                <span className="text-[#061A40]/15">.</span>
-              </h2>
-
-              <p className="mt-6 text-left text-[9px] font-semibold uppercase tracking-[0.3em] text-[#061A40]/40">
-                Responsibilities
-              </p>
-
-              <p className="mt-3 text-left text-base leading-7 text-[#061A40]/60">
-                {selectedMember.description}
-              </p>
-            </div>
-          </div>
-        </div>
-      )}
     </main>
   );
 }
