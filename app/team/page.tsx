@@ -13,7 +13,7 @@ const team = [
     role: "PRESIDENT",
     description:
       "Guides the club's direction, brings people together and keeps the community moving forward.",
-    accent: "#69D7FF",
+    accent: "#8FB8EE",
     image: "/images/club logo.jpg",
   },
   {
@@ -21,7 +21,7 @@ const team = [
     role: "VICE PRESIDENT",
     description:
       "Supports the club's vision and helps turn ideas, plans and activities into action.",
-    accent: "#00A1E0",
+    accent: "#4A90D9",
     image: "/images/club logo.jpg",
   },
   {
@@ -29,7 +29,7 @@ const team = [
     role: "SECRETARY",
     description:
       "Keeps communication, coordination and the day-to-day rhythm of the club organized.",
-    accent: "#69D7FF",
+    accent: "#8FB8EE",
     image: "/images/club logo.jpg",
   },
   {
@@ -37,7 +37,7 @@ const team = [
     role: "SECRETARY",
     description:
       "Works alongside the team to coordinate activities, information and community initiatives.",
-    accent: "#00A1E0",
+    accent: "#4A90D9",
     image: "/images/club logo.jpg",
   },
   {
@@ -45,7 +45,7 @@ const team = [
     role: "TECH LEAD",
     description:
       "Drives technical exploration, builds and hands-on learning across Salesforce, AI and emerging technologies.",
-    accent: "#8B5CF6",
+    accent: "#C9A96A",
     image: "/images/club logo.jpg",
   },
   {
@@ -87,6 +87,7 @@ export default function TeamPage() {
   const ctaGlowRef = useRef<HTMLDivElement | null>(null);
   const storyRef = useRef<HTMLDivElement | null>(null);
   const panelRef = useRef<HTMLDivElement | null>(null);
+  const gridRef = useRef<HTMLDivElement | null>(null);
   const visualRef = useRef<HTMLDivElement | null>(null);
   const detailRef = useRef<HTMLDivElement | null>(null);
   const cardLabelRef = useRef<HTMLParagraphElement | null>(null);
@@ -154,9 +155,16 @@ export default function TeamPage() {
       const scale = (0.48 + 0.52 * easeOut(clamp01(p / 0.38))) * (1 - exitP * 0.04);
       panel.style.transform = `scale(${scale.toFixed(4)})`;
       panel.style.opacity = `${(enterP * (1 - exitP * 0.85)).toFixed(3)}`;
-      visual.style.transform = window.innerWidth >= 1024
-        ? `translateX(${((1 - detailP) * 215).toFixed(1)}px)`
-        : `translateY(${((1 - detailP) * 70).toFixed(1)}px)`;
+      if (window.innerWidth >= 1024) {
+        // Visual column spans 100% (card) -> 45% (detail split): logo+label stay truly centered.
+        visual.style.transform = "translateX(0px)";
+        if (gridRef.current) {
+          gridRef.current.style.gridTemplateColumns = `${(100 - 55 * detailP).toFixed(2)}% ${(55 * detailP).toFixed(2)}%`;
+        }
+      } else {
+        visual.style.transform = `translateY(${((1 - detailP) * 70).toFixed(1)}px)`;
+        if (gridRef.current) gridRef.current.style.gridTemplateColumns = "";
+      }
       detail.style.opacity = `${detailP.toFixed(3)}`;
       detail.style.transform = window.innerWidth >= 1024
         ? `translateX(${((1 - detailP) * 48).toFixed(1)}px)`
@@ -201,7 +209,7 @@ export default function TeamPage() {
   const activeMember = team[activeIndex];
 
   return (
-    <main className="overflow-x-clip bg-[#050B18] text-white">
+    <main className="overflow-x-clip bg-[#0A0F1D] text-white">
       <style>{`
         @keyframes team-detail-in { from { opacity: 0; transform: translateY(28px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
         @keyframes team-image-grow { from { opacity: 0; transform: scale(0.55) translateY(40px); } to { opacity: 1; transform: scale(1) translateY(0); } }
@@ -220,7 +228,7 @@ export default function TeamPage() {
       {/* =====================================================
           HERO
       ===================================================== */}
-      <section className="relative min-h-[78vh] overflow-hidden bg-[#050B18]">
+      <section className="relative min-h-[78vh] overflow-hidden bg-[#0A0F1D]">
         {/* Grid */}
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.035]"
@@ -234,13 +242,13 @@ export default function TeamPage() {
         />
 
         {/* Glows (scroll parallax) */}
-        <div ref={heroGlowARef} className="pointer-events-none absolute -right-40 -top-40 h-[650px] w-[650px] rounded-full bg-[#0066FF]/20 blur-[150px] will-change-transform" />
-        <div ref={heroGlowBRef} className="pointer-events-none absolute -bottom-60 -left-40 h-[550px] w-[550px] rounded-full bg-[#00A1E0]/15 blur-[150px] will-change-transform" />
+        
+        
 
         <div ref={heroContentRef} className="relative mx-auto flex min-h-[78vh] max-w-[1500px] flex-col justify-end px-6 pb-16 pt-32 will-change-transform sm:px-10 sm:pb-20 lg:px-16 lg:pb-24">
           {/* Label */}
           <div className="mb-7 flex items-center gap-3">
-            <span className="h-px w-10 bg-[#00A1E0]" />
+            <span className="h-px w-10 bg-[#4A90D9]" />
             <span className="text-[9px] uppercase tracking-[0.35em] text-white/40 sm:text-[10px]">
               The people behind Salesforce Campus Club
             </span>
@@ -249,17 +257,17 @@ export default function TeamPage() {
           {/* Heading */}
           <h1
             className="
-              text-[17vw]
+              text-[16vw]
               font-black
               leading-[0.78]
               tracking-[-0.08em]
-              sm:text-[14vw]
-              lg:text-[10vw]
+              sm:text-[12vw]
+              lg:text-[9vw]
             "
           >
             THE
             <br />
-            <span className="pb-3 pr-4 text-[#69D7FF]">
+            <span className="pb-3 pr-4 text-[#8FB8EE]">
               TEAM
             </span>
           </h1>
@@ -284,7 +292,7 @@ export default function TeamPage() {
           TEAM SCROLL STORY
           Scroll: card appears, expands into details, next role.
       ===================================================== */}
-      <section className="relative bg-[#F4FAFF] px-6 pt-20 text-[#061A40] sm:px-10 lg:px-16 lg:pt-28">
+      <section className="relative bg-[#F7F4EE] px-6 pt-20 text-[#141B2A] sm:px-10 lg:px-16 lg:pt-28">
         <div className="relative mx-auto max-w-[1500px]">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
@@ -299,7 +307,7 @@ export default function TeamPage() {
               </h2>
             </div>
 
-            <p className="max-w-sm text-sm leading-7 text-[#061A40]/45">
+            <p className="max-w-sm text-sm leading-7 text-[#141B2A]/45">
               Our team helps turn ideas into activities, resources
               and experiences for the Salesforce Campus Club community.
               Keep scrolling to meet each role.
@@ -308,9 +316,9 @@ export default function TeamPage() {
         </div>
 
         <div ref={storyRef} className="relative" style={{ height: `${team.length * 100}vh` }}>
-          <div className="sticky top-0 flex h-screen items-center justify-center overflow-hidden">
-            <div ref={leadershipGlowARef} aria-hidden="true" className="pointer-events-none absolute -left-40 top-16 h-[480px] w-[480px] rounded-full bg-[#0B5CAB]/10 blur-[120px] will-change-transform" />
-            <div ref={leadershipGlowBRef} aria-hidden="true" className="pointer-events-none absolute -right-40 bottom-10 h-[520px] w-[520px] rounded-full bg-[#69D7FF]/15 blur-[120px] will-change-transform" />
+          <div className="sticky top-0 flex h-dvh items-center justify-center overflow-hidden">
+            
+            
 
             <div className="relative flex w-full max-w-[1220px] items-center justify-center gap-10">
               {/* Role index (desktop) */}
@@ -323,8 +331,8 @@ export default function TeamPage() {
                     aria-current={i === activeIndex}
                     className={`rounded-full px-4 py-2.5 text-left text-sm font-semibold transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B5CAB] ${
                       i === activeIndex
-                        ? "bg-[#061A40] text-white"
-                        : "text-[#061A40]/40 hover:bg-white hover:text-[#061A40]"
+                        ? "bg-[#141B2A] text-white"
+                        : "text-[#141B2A]/40 hover:bg-white hover:text-[#141B2A]"
                     }`}
                   >
                     {member.role}
@@ -334,20 +342,20 @@ export default function TeamPage() {
 
               {/* Card that expands into details */}
               <div ref={panelRef} className="w-full max-w-[940px] will-change-transform">
-                <div className="grid overflow-hidden rounded-[28px] border border-[#061A40]/10 bg-white shadow-[0_24px_60px_rgba(6,26,64,0.12)] lg:grid-cols-[0.9fr_1.1fr]">
+                <div ref={gridRef} className="grid overflow-hidden rounded-[28px] border border-[#141B2A]/10 bg-white shadow-[0_24px_60px_rgba(6,26,64,0.12)] lg:grid-cols-[0.9fr_1.1fr]">
                   {/* Visual: logo + role label (the card face) */}
                   <div
-                    className="relative flex flex-col items-center justify-center bg-[#F4FAFF] p-8 sm:p-10"
+                    className="relative flex flex-col items-center justify-center bg-[#F7F4EE] p-6 sm:p-10"
                     onMouseMove={handlePanelMouseMove}
                     onMouseLeave={() => setMouseParallax({ x: 0, y: 0 })}
                   >
                     <div ref={visualRef} className="relative z-10 will-change-transform">
                       <div
-                        className="transition-transform duration-300 ease-out"
+                        className="flex justify-center transition-transform duration-300 ease-out"
                         style={{ transform: `translate(${mouseParallax.x * 14}px, ${mouseParallax.y * 14}px)` }}
                       >
                         <div className={reducedMotion ? "" : "team-float"}>
-                          <div className="h-44 w-44 overflow-hidden rounded-full border border-[#061A40]/10 bg-white shadow-[0_20px_44px_rgba(6,26,64,0.18)] sm:h-72 sm:w-72">
+                          <div className="h-36 w-36 overflow-hidden rounded-full border border-[#141B2A]/10 bg-white shadow-[0_20px_44px_rgba(6,26,64,0.18)] sm:h-72 sm:w-72">
                             <Image
                               src={activeMember.image}
                               alt="Salesforce Campus Club logo"
@@ -361,42 +369,44 @@ export default function TeamPage() {
                       </div>
                     <p
                       ref={cardLabelRef}
-                      className={`relative z-10 mt-6 text-center text-2xl font-black tracking-[-0.04em] ${reducedMotion ? "opacity-0" : ""}`}
+                      className={`relative z-10 mt-5 text-balance text-center text-xl font-black tracking-[-0.04em] sm:mt-6 sm:text-2xl ${reducedMotion ? "opacity-0" : ""}`}
                     >
                       {activeMember.role}
-                      <span className="text-[#061A40]/15">.</span>
+                      <span className="text-[#141B2A]/15">.</span>
                     </p>
                     </div>
                   </div>
 
                   {/* Details revealed inside the card */}
-                  <div ref={detailRef} className="flex flex-col justify-center p-6 will-change-transform sm:p-10 lg:p-12">
+                  <div ref={detailRef} className="relative min-w-0 will-change-transform">
+                    <div className="flex flex-col justify-center p-5 sm:p-10 lg:absolute lg:inset-0 lg:overflow-hidden lg:p-12">
                     <span aria-hidden="true" className="h-1 w-12 rounded-full" style={{ backgroundColor: activeMember.accent }} />
                     <p className="mt-5 text-[9px] font-semibold uppercase tracking-[0.35em] text-[#0B5CAB]">
                       Salesforce Campus Club
                     </p>
-                    <h3 className="mt-3 text-4xl font-black leading-[0.95] tracking-[-0.05em] sm:text-5xl">
+                    <h3 className="mt-3 text-balance text-3xl font-black leading-[0.98] tracking-[-0.05em] sm:text-5xl sm:leading-[0.95]">
                       {activeMember.role}
-                      <span className="text-[#061A40]/15">.</span>
+                      <span className="text-[#141B2A]/15">.</span>
                     </h3>
-                    <p className="mt-5 text-[9px] font-semibold uppercase tracking-[0.3em] text-[#061A40]/40">
+                    <p className="mt-5 text-[9px] font-semibold uppercase tracking-[0.3em] text-[#141B2A]/40">
                       Responsibilities
                     </p>
-                    <p className="mt-3 max-w-xl text-base leading-7 text-[#061A40]/65 sm:text-lg sm:leading-8">
+                    <p className="mt-3 max-w-xl text-base leading-7 text-[#141B2A]/65 sm:text-lg sm:leading-8">
                       {activeMember.description}
                     </p>
-                    <dl className="mt-8 border-t border-[#061A40]/10 pt-6 text-sm">
+                    <dl className="mt-8 border-t border-[#141B2A]/10 pt-6 text-sm">
                       <div>
-                        <dt className="text-[8px] font-semibold uppercase tracking-[0.25em] text-[#061A40]/35">Club</dt>
-                        <dd className="mt-1 font-semibold text-[#061A40]">Salesforce Campus Club</dd>
+                        <dt className="text-[8px] font-semibold uppercase tracking-[0.25em] text-[#141B2A]/35">Club</dt>
+                        <dd className="mt-1 font-semibold text-[#141B2A]">Salesforce Campus Club</dd>
                       </div>
                     </dl>
+                    </div>
                   </div>
                 </div>
 
                 <p
                   ref={hintRef}
-                  className="mt-6 text-center text-[10px] font-semibold uppercase tracking-[0.3em] text-[#061A40]/40"
+                  className="mt-6 text-center text-[10px] font-semibold uppercase tracking-[0.3em] text-[#141B2A]/40"
                 >
                   Keep scrolling to go inside the card
                 </p>
@@ -413,7 +423,7 @@ export default function TeamPage() {
                   aria-label={`Go to ${member.role}`}
                   aria-current={i === activeIndex}
                   className={`h-2 rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B5CAB] ${
-                    i === activeIndex ? "w-8 bg-[#0B5CAB]" : "w-2 bg-[#061A40]/20 hover:bg-[#061A40]/40"
+                    i === activeIndex ? "w-8 bg-[#0B5CAB]" : "w-2 bg-[#141B2A]/20 hover:bg-[#141B2A]/40"
                   }`}
                 />
               ))}
@@ -425,7 +435,7 @@ export default function TeamPage() {
       {/* =====================================================
           TEAM PHILOSOPHY
       ===================================================== */}
-      <section className="relative overflow-hidden bg-[#061226] px-6 py-24 text-white sm:px-10 lg:px-16 lg:py-32">
+      <section className="relative overflow-hidden bg-[#0D1526] px-6 py-24 text-white sm:px-10 lg:px-16 lg:py-32">
         {/* Grid (scroll parallax) */}
         <div
           ref={philosophyBgRef}
@@ -440,7 +450,7 @@ export default function TeamPage() {
         />
 
         <div className="relative mx-auto max-w-[1400px]">
-          <p className="text-[9px] font-semibold uppercase tracking-[0.35em] text-[#69D7FF]">
+          <p className="text-[9px] font-semibold uppercase tracking-[0.35em] text-[#8FB8EE]">
             How we work
           </p>
 
@@ -458,7 +468,7 @@ export default function TeamPage() {
           >
             NO ONE
             <br />
-            <span className="pb-3 pr-4 text-[#69D7FF]">
+            <span className="pb-3 pr-4 text-[#8FB8EE]">
               BUILDS ALONE.
             </span>
           </h2>
@@ -484,7 +494,7 @@ export default function TeamPage() {
           RECRUITMENT CTA
       ===================================================== */}
       <section className="relative overflow-hidden bg-[#0B5CAB] px-6 py-24 sm:px-10 lg:px-16 lg:py-28">
-        <div ref={ctaGlowRef} aria-hidden="true" className="pointer-events-none absolute -top-40 left-1/3 h-[560px] w-[560px] rounded-full bg-white/10 blur-[140px] will-change-transform" />
+        
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.08]"
           style={{
@@ -514,7 +524,7 @@ export default function TeamPage() {
           >
             YOUR ROLE.
             <br />
-            <span className="pb-3 pr-4 text-[#BDEFFF]">
+            <span className="pb-3 pr-4 text-[#A8C8F0]">
               YOUR IMPACT.
             </span>
           </h2>
@@ -540,7 +550,7 @@ export default function TeamPage() {
               py-4
               text-sm
               font-bold
-              text-[#061A40]
+              text-[#141B2A]
               transition
               duration-300
               hover:-translate-y-1
