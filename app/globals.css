@@ -21,3 +21,9 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .mascot-float, .mascot-float-soft { animation: none; }
 }
+
+.blueprint-dash { stroke-dasharray: 6 6; animation: blueprint-dashmove 3s linear infinite; }
+@keyframes blueprint-dashmove { to { stroke-dashoffset: -24; } }
+@media (prefers-reduced-motion: reduce) {
+  .blueprint-dash { animation: none; }
+}

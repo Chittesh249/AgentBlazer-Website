@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import BlueprintArt from "@/components/blueprint/BlueprintArt";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 import SiteHeader from "@/components/header/SiteHeader";
@@ -152,7 +153,7 @@ export default function TeamPage() {
       const detailP = easeOut(clamp01((p - 0.32) / 0.33));
       const enterP = idx === 0 ? 1 : clamp01(p / 0.16);
       const exitP = idx < team.length - 1 ? clamp01((p - 0.92) / 0.08) : 0;
-      const scale = (0.48 + 0.52 * easeOut(clamp01(p / 0.38))) * (1 - exitP * 0.04);
+      const scale = 1 - exitP * 0.04; // full-size from the start: no grow-in ramp
       panel.style.transform = `scale(${scale.toFixed(4)})`;
       panel.style.opacity = `${(enterP * (1 - exitP * 0.85)).toFixed(3)}`;
       if (window.innerWidth >= 1024) {
@@ -246,14 +247,6 @@ export default function TeamPage() {
         
 
         <div ref={heroContentRef} className="relative mx-auto flex min-h-[78vh] max-w-[1500px] flex-col justify-end px-6 pb-16 pt-32 will-change-transform sm:px-10 sm:pb-20 lg:px-16 lg:pb-24">
-          {/* Label */}
-          <div className="mb-7 flex items-center gap-3">
-            <span className="h-px w-10 bg-[#4A90D9]" />
-            <span className="text-[9px] uppercase tracking-[0.35em] text-white/40 sm:text-[10px]">
-              The people behind Salesforce Campus Club
-            </span>
-          </div>
-
           {/* Heading */}
           <h1
             className="
@@ -277,10 +270,10 @@ export default function TeamPage() {
             <h2 className="max-w-4xl text-2xl font-bold leading-tight tracking-[-0.04em] sm:text-4xl lg:text-5xl">
               Different roles.
               <br />
-              <span className="text-white/35">One community.</span>
+              <span className="text-white/65">One community.</span>
             </h2>
 
-            <p className="max-w-md text-sm leading-7 text-white/40">
+            <p className="max-w-md text-sm leading-7 text-white/70">
               Salesforce Campus Club is powered by students who help create
               spaces to learn, build, compete and connect.
             </p>
@@ -296,7 +289,7 @@ export default function TeamPage() {
         <div className="relative mx-auto max-w-[1500px]">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
-              <p className="text-[9px] font-semibold uppercase tracking-[0.35em] text-[#0B5CAB]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-[#0B5CAB]">
                 Salesforce Campus Club
               </p>
 
@@ -307,7 +300,7 @@ export default function TeamPage() {
               </h2>
             </div>
 
-            <p className="max-w-sm text-sm leading-7 text-[#141B2A]/45">
+            <p className="max-w-sm text-sm leading-7 text-[#141B2A]/70">
               Our team helps turn ideas into activities, resources
               and experiences for the Salesforce Campus Club community.
               Keep scrolling to meet each role.
@@ -315,7 +308,7 @@ export default function TeamPage() {
           </div>
         </div>
 
-        <div ref={storyRef} className="relative" style={{ height: `${team.length * 100}vh` }}>
+        <div ref={storyRef} className="relative" style={{ height: `${team.length * 65}vh` }}>
           <div className="sticky top-0 flex h-dvh items-center justify-center overflow-hidden">
             
             
@@ -381,14 +374,14 @@ export default function TeamPage() {
                   <div ref={detailRef} className="relative min-w-0 will-change-transform">
                     <div className="flex flex-col justify-center p-5 sm:p-10 lg:absolute lg:inset-0 lg:overflow-hidden lg:p-12">
                     <span aria-hidden="true" className="h-1 w-12 rounded-full" style={{ backgroundColor: activeMember.accent }} />
-                    <p className="mt-5 text-[9px] font-semibold uppercase tracking-[0.35em] text-[#0B5CAB]">
+                    <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.35em] text-[#0B5CAB]">
                       Salesforce Campus Club
                     </p>
                     <h3 className="mt-3 text-balance text-3xl font-black leading-[0.98] tracking-[-0.05em] sm:text-5xl sm:leading-[0.95]">
                       {activeMember.role}
                       <span className="text-[#141B2A]/15">.</span>
                     </h3>
-                    <p className="mt-5 text-[9px] font-semibold uppercase tracking-[0.3em] text-[#141B2A]/40">
+                    <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.3em] text-[#141B2A]/65">
                       Responsibilities
                     </p>
                     <p className="mt-3 max-w-xl text-base leading-7 text-[#141B2A]/65 sm:text-lg sm:leading-8">
@@ -396,7 +389,7 @@ export default function TeamPage() {
                     </p>
                     <dl className="mt-8 border-t border-[#141B2A]/10 pt-6 text-sm">
                       <div>
-                        <dt className="text-[8px] font-semibold uppercase tracking-[0.25em] text-[#141B2A]/35">Club</dt>
+                        <dt className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#141B2A]/65">Club</dt>
                         <dd className="mt-1 font-semibold text-[#141B2A]">Salesforce Campus Club</dd>
                       </div>
                     </dl>
@@ -404,12 +397,6 @@ export default function TeamPage() {
                   </div>
                 </div>
 
-                <p
-                  ref={hintRef}
-                  className="mt-6 text-center text-[10px] font-semibold uppercase tracking-[0.3em] text-[#141B2A]/40"
-                >
-                  Keep scrolling to go inside the card
-                </p>
               </div>
             </div>
 
@@ -450,7 +437,7 @@ export default function TeamPage() {
         />
 
         <div className="relative mx-auto max-w-[1400px]">
-          <p className="text-[9px] font-semibold uppercase tracking-[0.35em] text-[#8FB8EE]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-[#8FB8EE]">
             How we work
           </p>
 
@@ -474,13 +461,13 @@ export default function TeamPage() {
           </h2>
 
           <div className="mt-12 grid gap-8 border-t border-white/10 pt-10 lg:grid-cols-[1fr_1fr]">
-            <p className="max-w-xl text-lg leading-8 text-white/55 sm:text-xl">
+            <p className="max-w-xl text-lg leading-8 text-white/70 sm:text-xl">
               Every role contributes to the same goal: creating a community
               where students can learn from one another and actually build
               things together.
             </p>
 
-            <p className="max-w-xl text-sm leading-7 text-white/30">
+            <p className="max-w-xl text-sm leading-7 text-white/70">
               From organizing a workshop to finding the right resource, from
               planning a hackathon to helping someone with their first
               Salesforce project, the club works because people contribute in
@@ -493,21 +480,10 @@ export default function TeamPage() {
       {/* =====================================================
           RECRUITMENT CTA
       ===================================================== */}
-      <section className="relative overflow-hidden bg-[#0B5CAB] px-6 py-24 sm:px-10 lg:px-16 lg:py-28">
-        
-        <div
-          className="pointer-events-none absolute inset-0 opacity-[0.08]"
-          style={{
-            backgroundImage: `
-              linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px),
-              linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)
-            `,
-            backgroundSize: "65px 65px",
-          }}
-        />
-
+      <section className="bg-[#0A3A75] relative overflow-hidden px-6 py-24 sm:px-10 lg:px-16 lg:py-28">
+      <BlueprintArt />
         <div className="relative mx-auto max-w-4xl text-center">
-          <p className="text-[9px] uppercase tracking-[0.35em] text-white/60">
+          <p className="text-[11px] uppercase tracking-[0.35em] text-white/70">
             Recruitment in progress
           </p>
 
@@ -529,7 +505,7 @@ export default function TeamPage() {
             </span>
           </h2>
 
-          <p className="mx-auto mt-7 max-w-xl text-sm leading-7 text-white/60 sm:text-base">
+          <p className="mx-auto mt-7 max-w-xl text-sm leading-7 text-white/70 sm:text-base">
             Our team is growing. Keep an eye out for recruitment updates and
             opportunities to take part in the next chapter of Salesforce
             Campus Club.
@@ -559,7 +535,7 @@ export default function TeamPage() {
               focus-visible:ring-2
               focus-visible:ring-white
               focus-visible:ring-offset-2
-              focus-visible:ring-offset-[#0B5CAB]
+              focus-visible:ring-offset-[#0A3A75]
             "
           >
             JOIN SALESFORCE CAMPUS CLUB
