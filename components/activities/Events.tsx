@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const events = [
   {
     number: "01",
@@ -52,9 +54,13 @@ export default function Events() {
         <div className="grid gap-10 lg:grid-cols-[1fr_0.45fr] lg:items-end">
 
           <div>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.35em] text-[#69D7FF] sm:text-xs">
+              Events &amp; experiences
+            </p>
+
             <h2
               className="
-                mt-6
+                mt-5
                 max-w-[950px]
                 pb-3
                 text-[15vw]
@@ -63,7 +69,7 @@ export default function Events() {
                 tracking-[-0.07em]
                 sm:text-[11vw]
                 md:text-[9vw]
-                lg:text-[7.5vw]
+                lg:text-[min(7.5vw,8rem)]
               "
             >
               WHAT&apos;S
@@ -87,7 +93,7 @@ export default function Events() {
             </h2>
           </div>
 
-          <p className="max-w-sm text-sm leading-7 text-white/45 lg:pb-5 lg:text-base">
+          <p className="max-w-sm text-sm leading-7 text-white/55 lg:pb-5 lg:text-base">
             Workshops, build sessions and community experiences that turn
             curiosity into something real.
           </p>
@@ -97,7 +103,7 @@ export default function Events() {
 
         {/* ───────────────── EVENT CARDS ───────────────── */}
 
-        <div className="mt-20 grid gap-5 lg:grid-cols-2">
+        <div className="mt-14 grid gap-5 lg:mt-20 lg:grid-cols-2">
 
           {/* FEATURED CARD */}
 
@@ -110,11 +116,15 @@ export default function Events() {
               border
               border-white/10
               bg-[#0A1B32]
+              bg-gradient-to-br
+              from-[#0C2340]
+              to-[#0A1B32]
               p-8
               transition-all
               duration-500
-              hover:-translate-y-1
               hover:border-[#42D5FF]/30
+              hover:shadow-[0_30px_80px_-30px_rgba(0,161,224,0.45)]
+              motion-safe:hover:-translate-y-1
               sm:p-12
               lg:row-span-2
             "
@@ -144,7 +154,7 @@ export default function Events() {
 
                 <div className="flex items-center justify-between">
 
-                  <span className="text-xs text-white/25">
+                  <span className="text-xs tabular-nums text-white/40">
                     01
                   </span>
 
@@ -169,7 +179,7 @@ export default function Events() {
                 >
                   AGENTFORCE
                   <br />
-                  <span className="text-white/25">
+                  <span className="text-white/30">
                     WORKSHOP.
                   </span>
                 </h3>
@@ -178,27 +188,30 @@ export default function Events() {
 
               <div className="mt-8 flex flex-col gap-6 sm:mt-12 sm:flex-row sm:items-end sm:justify-between">
 
-                <p className="max-w-md text-sm leading-6 text-white/40">
+                <p className="max-w-md text-sm leading-6 text-white/60">
                   Hands-on sessions exploring Salesforce, Agentforce and
                   AI-powered development.
                 </p>
 
-                <button
+                <Link
+                  href="/events"
                   className="
+                    group/cta
                     flex
                     w-fit
                     items-center
                     gap-3
                     rounded-full
                     border
-                    border-white/10
+                    border-white/15
+                    bg-white/[0.03]
                     px-5
                     py-3
-                    text-[9px]
+                    text-[10px]
                     font-semibold
                     uppercase
                     tracking-[0.3em]
-                    text-white/60
+                    text-white/75
                     transition-all
                     duration-300
                     hover:border-[#42D5FF]/40
@@ -206,8 +219,8 @@ export default function Events() {
                   "
                 >
                   Explore
-                  <span className="text-sm">→</span>
-                </button>
+                  <span aria-hidden="true" className="text-sm transition-transform duration-300 group-hover/cta:translate-x-1">→</span>
+                </Link>
 
               </div>
 
@@ -232,41 +245,49 @@ export default function Events() {
                 p-8
                 transition-all
                 duration-500
-                hover:-translate-y-1
                 hover:border-white/20
+                hover:shadow-[0_24px_60px_-28px_rgba(66,213,255,0.35)]
+                motion-safe:hover:-translate-y-1
                 sm:p-10
               "
             >
 
-              {/* Top accent */}
+              {/* Top accent — inset and faded so the rounded corners don't clip it */}
               <div
-                className={`absolute left-0 right-0 top-0 h-[2px] ${event.number === "02"
-                    ? "bg-gradient-to-r from-[#5B8CFF] to-[#8067F5]"
-                    : "bg-gradient-to-r from-[#00C6FF] to-[#42D5FF]"
+                aria-hidden="true"
+                className={`absolute inset-x-10 top-0 h-px ${event.number === "02"
+                    ? "bg-gradient-to-r from-transparent via-[#8067F5] to-transparent"
+                    : "bg-gradient-to-r from-transparent via-[#42D5FF] to-transparent"
                   }`}
               />
 
-              <div className="flex h-full flex-col justify-between">
+              {/* Hover glow */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[#00A1E0]/0 blur-[80px] transition-colors duration-700 group-hover:bg-[#00A1E0]/15"
+              />
+
+              <div className="relative flex h-full flex-col justify-between">
 
                 <div className="flex items-center justify-between">
 
-                  <span className="text-xs text-white/25">
+                  <span className="text-xs tabular-nums text-white/40">
                     {event.number}
                   </span>
 
-                  <span className="text-[9px] font-semibold uppercase tracking-[0.3em] text-white/35">
+                  <span className="text-[9px] font-semibold uppercase tracking-[0.3em] text-white/50">
                     {event.type}
                   </span>
 
                 </div>
 
-                <div className="mt-12">
+                <div className="mt-10 sm:mt-12">
 
                   <h3 className="text-3xl font-black tracking-[-0.05em] sm:text-4xl">
                     {event.title}
                   </h3>
 
-                  <p className="mt-3 max-w-lg text-sm leading-6 text-white/35">
+                  <p className="mt-3 max-w-lg text-sm leading-6 text-white/55">
                     {event.description}
                   </p>
 
@@ -275,6 +296,7 @@ export default function Events() {
                 <div className="mt-8 flex justify-end">
 
                   <span
+                    aria-hidden="true"
                     className="
                       flex
                       h-10
@@ -287,6 +309,7 @@ export default function Events() {
                       text-white/30
                       transition-all
                       duration-300
+                      group-hover:translate-x-1
                       group-hover:border-[#42D5FF]/40
                       group-hover:text-[#42D5FF]
                     "
@@ -310,7 +333,7 @@ export default function Events() {
 
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
 
-            <p className="max-w-lg text-sm leading-6 text-white/30">
+            <p className="max-w-lg text-sm leading-6 text-white/45">
               Something new is always happening inside Salesforce Campus Club.
             </p>
 

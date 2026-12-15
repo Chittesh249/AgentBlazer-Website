@@ -45,7 +45,10 @@ export default function Landing() {
 
         {/* Menu button */}
         <button
+          type="button"
           onClick={() => setMenuOpen(true)}
+          aria-label="Open menu"
+          aria-expanded={menuOpen}
           className="
             group
             flex
@@ -79,7 +82,7 @@ export default function Landing() {
 
       <section className="relative z-10 flex min-h-screen items-center">
 
-        <div className="mx-auto grid w-full max-w-[1600px] items-center px-6 pb-20 pt-28 sm:px-10 lg:grid-cols-[1.1fr_0.9fr] lg:px-16">
+        <div className="mx-auto grid w-full max-w-[1600px] items-center gap-6 px-6 pb-24 pt-28 sm:px-10 md:pt-32 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10 lg:px-16 lg:pb-20">
 
           <div className="relative z-20">
 
@@ -101,44 +104,50 @@ export default function Landing() {
               <p className="mb-1 text-sm font-medium uppercase tracking-[0.35em] text-[#69D7FF]">
                 Welcome to
               </p>
-              <h1 className="font-sans text-[12.5vw] font-black leading-[0.82] tracking-[-0.06em] sm:text-[9.5vw] lg:text-[6.2vw]">
+              <h1 className="font-sans text-[12.5vw] font-black leading-[0.82] tracking-[-0.06em] sm:text-[9.5vw] lg:text-[min(6.6vw,7.25rem)]">
                 SALESFORCE
               </h1>
-              <h1 className="ml-[4vw] bg-gradient-to-r from-white via-[#69D7FF] to-[#1B96FF] bg-clip-text pb-2 font-sans text-[12vw] font-black leading-[0.86] tracking-[-0.06em] text-transparent sm:text-[9vw] lg:text-[5.8vw]">
+              <h1 className="ml-[4vw] bg-gradient-to-r from-white via-[#69D7FF] to-[#1B96FF] bg-clip-text pb-2 font-sans text-[12vw] font-black leading-[0.86] tracking-[-0.06em] text-transparent sm:text-[9vw] lg:text-[min(6.2vw,6.75rem)]">
                 CAMPUS CLUB
               </h1>
             </div>
 
 
             {/* Description */}
-            <p className="mt-10 max-w-lg text-sm leading-7 text-white/50 sm:text-base">
+            <p className="mt-8 max-w-lg text-[15px] leading-7 text-white/60 sm:mt-10 sm:text-base lg:text-lg lg:leading-8">
               Empowering the next generation of{" "}
-              <span className="text-white/80">AI</span> &{" "}
-              <span className="text-white/80">Salesforce</span> innovators
+              <span className="font-medium text-white">AI</span> &{" "}
+              <span className="font-medium text-white">Salesforce</span> innovators
               through community, collaboration and growth.
             </p>
 
 
             {/* Explore button */}
             <button
+              type="button"
               onClick={() => setMenuOpen(true)}
               className="
                 group
-                mt-8
+                mt-9
                 inline-flex
                 items-center
                 gap-4
                 rounded-full
                 border
-                border-white/20
-                bg-white/[0.06]
-                px-5
-                py-3
+                border-[#69D7FF]/30
+                bg-gradient-to-r
+                from-[#00A1E0]/15
+                to-white/[0.04]
+                py-2
+                pl-6
+                pr-2
+                shadow-[0_0_0_1px_rgba(255,255,255,0.04),0_10px_40px_-12px_rgba(0,161,224,0.45)]
                 backdrop-blur-md
                 transition
                 duration-300
-                hover:border-[#69D7FF]/60
-                hover:bg-[#00A1E0]/10
+                hover:border-[#69D7FF]/70
+                hover:from-[#00A1E0]/25
+                hover:shadow-[0_0_0_1px_rgba(105,215,255,0.15),0_14px_50px_-10px_rgba(0,161,224,0.65)]
               "
             >
 
@@ -146,7 +155,7 @@ export default function Landing() {
                 Explore the Club
               </span>
 
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#050B18] transition duration-300 group-hover:translate-x-1">
+              <span aria-hidden="true" className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#050B18] transition duration-300 group-hover:translate-x-1 group-hover:bg-[#69D7FF]">
                 →
               </span>
 
@@ -177,14 +186,15 @@ export default function Landing() {
 
 
             {/* Astro */}
-            <div className="relative z-10 transition duration-700 hover:scale-105">
+            <div className="relative z-10 transition duration-700 motion-safe:hover:scale-105">
 
               <Image
                 src="/images/Astro.png"
-                alt="Astro"
+                alt="Astro, the Salesforce mascot"
                 width={600}
                 height={600}
                 priority
+                sizes="(min-width: 1024px) 590px, (min-width: 640px) 470px, 350px"
                 className="
                   h-[350px]
                   w-[350px]
@@ -213,21 +223,25 @@ export default function Landing() {
 
       <div className="absolute bottom-6 left-6 right-6 z-20 flex items-center justify-between sm:left-10 sm:right-10 lg:left-16 lg:right-16">
 
-        <p className="text-[9px] uppercase tracking-[0.3em] text-white/25">
+        <p className="text-[9px] uppercase tracking-[0.3em] text-white/30">
           Community • Collaboration • Growth
         </p>
 
-        <div className="flex items-center gap-3">
+        <a
+          href="#about"
+          aria-label="Scroll to the About section"
+          className="group flex items-center gap-3 rounded-full"
+        >
 
-          <span className="hidden text-[9px] uppercase tracking-[0.3em] text-white/25 sm:block">
+          <span className="hidden text-[9px] uppercase tracking-[0.3em] text-white/30 transition group-hover:text-white/70 sm:block">
             Explore
           </span>
 
-          <span className="flex h-8 w-8 animate-bounce items-center justify-center rounded-full border border-white/10 text-xs text-white/50">
+          <span aria-hidden="true" className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 text-xs text-white/50 transition group-hover:border-[#69D7FF]/60 group-hover:text-[#69D7FF] motion-safe:animate-bounce">
             ↓
           </span>
 
-        </div>
+        </a>
 
       </div>
 

@@ -71,7 +71,7 @@ export default function WhatWEDo() {
               How we grow
             </p>
 
-            <h2 className="mt-5 text-[17vw] font-black leading-[0.9] tracking-[-0.08em] sm:text-[13vw] lg:text-[9vw] pb-2">
+            <h2 className="mt-5 text-[17vw] font-black leading-[0.9] tracking-[-0.08em] sm:text-[13vw] lg:text-[min(9vw,9rem)] pb-2">
                 WHAT
                 <br />
 
@@ -84,7 +84,7 @@ export default function WhatWEDo() {
 
           <div className="flex items-end lg:pb-5">
 
-            <p className="max-w-md text-sm leading-7 text-white/45 sm:text-base">
+            <p className="max-w-md text-sm leading-7 text-white/55 sm:text-base">
               Salesforce Campus Club is built around learning through action. From
               workshops and experiments to projects and competitions, there is
               always something to explore.
@@ -99,7 +99,7 @@ export default function WhatWEDo() {
             ACTIVITIES
         ================================================= */}
 
-        <div className="mt-20 border-t border-white/10">
+        <div className="mt-16 border-t border-white/10 lg:mt-20">
 
           {activities.map((activity, index) => {
             const isActive = active === index;
@@ -111,7 +111,8 @@ export default function WhatWEDo() {
                 onMouseEnter={() => setActive(index)}
                 onFocus={() => setActive(index)}
                 onClick={() => setActive(index)}
-                className="group block w-full border-b border-white/10 text-left"
+                aria-pressed={isActive}
+                className="group block w-full border-b border-white/10 text-left focus-visible:outline-offset-[-2px]"
               >
                 <div
                   className={`
@@ -128,11 +129,24 @@ export default function WhatWEDo() {
                     lg:py-12
                     ${
                       isActive
-                        ? "lg:pl-5"
-                        : "lg:pl-0"
+                        ? "lg:bg-gradient-to-r lg:from-[#69D7FF]/[0.06] lg:via-transparent lg:to-transparent lg:pl-6"
+                        : "lg:pl-0 lg:group-hover:bg-white/[0.02]"
                     }
                   `}
                 >
+
+                  {/* Active accent bar (desktop) */}
+
+                  <span
+                    aria-hidden="true"
+                    className={`
+                      absolute left-0 top-1/2 hidden h-14 w-[2px] -translate-y-1/2 rounded-full
+                      bg-gradient-to-b from-[#69D7FF] to-[#1B96FF]
+                      shadow-[0_0_16px_rgba(105,215,255,0.6)]
+                      transition-opacity duration-500 lg:block
+                      ${isActive ? "opacity-100" : "opacity-0"}
+                    `}
+                  />
 
                   {/* Number */}
 
@@ -160,7 +174,7 @@ export default function WhatWEDo() {
                       ${
                         isActive
                           ? "translate-x-1 text-white"
-                          : "text-white lg:translate-x-0 lg:text-white/30"
+                          : "text-white lg:translate-x-0 lg:text-white/35 lg:group-hover:text-white/60"
                       }
                     `}
                   >
@@ -176,12 +190,12 @@ export default function WhatWEDo() {
                       ${
                         isActive
                           ? "opacity-100"
-                          : "opacity-100 lg:opacity-40"
+                          : "opacity-100 lg:opacity-60"
                       }
                     `}
                   >
 
-                    <p className="text-sm leading-6 text-white/55">
+                    <p className="text-sm leading-6 text-white/65">
                       {activity.description}
                     </p>
 
@@ -195,14 +209,14 @@ export default function WhatWEDo() {
                             border
                             px-3
                             py-1.5
-                            text-[8px]
+                            text-[9px]
                             font-semibold
                             tracking-[0.18em]
                             transition-colors
                             ${
                               isActive
                                 ? "border-[#69D7FF]/20 bg-[#69D7FF]/5 text-[#69D7FF]"
-                                : "border-[#69D7FF]/20 bg-[#69D7FF]/5 text-[#69D7FF] lg:border-white/10 lg:bg-transparent lg:text-white/25"
+                                : "border-[#69D7FF]/20 bg-[#69D7FF]/5 text-[#69D7FF] lg:border-white/15 lg:bg-transparent lg:text-white/45"
                             }
                           `}
                         >
@@ -218,6 +232,7 @@ export default function WhatWEDo() {
                   {/* Arrow */}
 
                   <span
+                    aria-hidden="true"
                     className={`
                       hidden
                       h-11
@@ -254,11 +269,11 @@ export default function WhatWEDo() {
 
         <div className="mt-16 flex flex-col gap-5 border-t border-white/10 pt-7 sm:flex-row sm:items-center sm:justify-between">
 
-          <p className="text-[10px] uppercase tracking-[0.3em] text-white/25">
+          <p className="text-[10px] uppercase tracking-[0.3em] text-white/30">
             Community • Collaboration • Growth
           </p>
 
-          <p className="max-w-sm text-xs leading-5 text-white/30 sm:text-right">
+          <p className="max-w-sm text-xs leading-5 text-white/40 sm:text-right">
             Every activity is an opportunity to discover something new.
           </p>
 

@@ -68,7 +68,7 @@ export default function Community() {
             </p>
 
             <h2
-                className="mt-5 max-w-full overflow-visible pb-4 text-[13vw] font-black leading-[0.9] tracking-[-0.06em] sm:text-[14vw] md:text-[12vw] lg:text-[9vw]">
+                className="mt-5 max-w-full overflow-visible pb-4 text-[13vw] font-black leading-[0.9] tracking-[-0.06em] sm:text-[14vw] md:text-[12vw] lg:text-[min(9vw,9rem)]">
                 THE
                 <br />
 
@@ -79,7 +79,7 @@ export default function Community() {
 
           </div>
 
-          <p className="mb-2 hidden max-w-xs text-right text-sm leading-6 text-[#061A40]/40 lg:block">
+          <p className="mb-2 hidden max-w-xs text-right text-sm leading-6 text-[#061A40]/55 lg:block">
             A community built around curiosity, collaboration and the
             willingness to create something new.
           </p>
@@ -91,7 +91,7 @@ export default function Community() {
             CHARACTER SPACE
         ================================================= */}
 
-        <div className="relative mt-12 min-h-[680px] sm:min-h-[780px]">
+        <div className="relative mt-8 h-[340px] sm:h-[440px] lg:mt-12 lg:h-[780px]">
 
           {/* Central circle */}
 
@@ -124,9 +124,9 @@ export default function Community() {
 
           {/* Connecting lines */}
 
-          <div className="pointer-events-none absolute left-1/2 top-1/2 hidden h-[1px] w-[70%] -translate-x-1/2 bg-gradient-to-r from-transparent via-[#0B5CAB]/10 to-transparent sm:block" />
+          <div className="pointer-events-none absolute left-1/2 top-1/2 hidden h-[1px] w-[70%] -translate-x-1/2 bg-gradient-to-r from-transparent via-[#0B5CAB]/15 to-transparent lg:block" />
 
-          <div className="pointer-events-none absolute left-1/2 top-1/2 hidden h-[70%] w-[1px] -translate-y-1/2 bg-gradient-to-b from-transparent via-[#0B5CAB]/10 to-transparent sm:block" />
+          <div className="pointer-events-none absolute left-1/2 top-1/2 hidden h-[70%] w-[1px] -translate-y-1/2 bg-gradient-to-b from-transparent via-[#0B5CAB]/15 to-transparent lg:block" />
 
 
           {/* Characters */}
@@ -134,7 +134,7 @@ export default function Community() {
           {characters.map((character) => (
             <div
               key={character.name}
-              className={`absolute ${character.position} z-10 hidden sm:block`}
+              className={`absolute ${character.position} z-10 hidden lg:block`}
             >
 
               <div className="group relative">
@@ -144,20 +144,21 @@ export default function Community() {
                   alt={character.name}
                   width={300}
                   height={300}
+                  sizes="208px"
                   className={`
                     ${character.size}
                     object-contain
                     drop-shadow-[0_20px_25px_rgba(3,45,96,0.15)]
                     transition-all
                     duration-700
-                    group-hover:-translate-y-4
-                    group-hover:scale-105
+                    motion-safe:group-hover:-translate-y-4
+                    motion-safe:group-hover:scale-105
                   `}
                 />
 
                 {/* Name */}
 
-                <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-2 whitespace-nowrap rounded-full border border-[#061A40]/10 bg-white/90 px-3 py-1.5 text-[8px] font-semibold uppercase tracking-[0.2em] text-[#061A40]/50 opacity-0 shadow-md backdrop-blur-md transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-2 whitespace-nowrap rounded-full border border-[#061A40]/10 bg-white/90 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.2em] text-[#061A40]/60 opacity-0 shadow-md backdrop-blur-md transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
                   {character.name}
                 </div>
 
@@ -167,28 +168,34 @@ export default function Community() {
           ))}
 
 
-          {/* Mobile character row */}
-
-          <div className="absolute bottom-0 left-1/2 flex w-full -translate-x-1/2 justify-center sm:hidden">
-
-            <div className="flex items-end gap-1">
-
-              {characters.map((character) => (
-                <Image
-                  key={character.name}
-                  src={character.image}
-                  alt={character.name}
-                  width={120}
-                  height={120}
-                  className="h-20 w-20 object-contain"
-                />
-              ))}
-
-            </div>
-
-          </div>
-
         </div>
+
+
+        {/* =================================================
+            CHARACTER GRID — mobile & tablet
+            (the floating layout above needs desktop width)
+        ================================================= */}
+
+        <ul className="mb-14 mt-6 flex flex-wrap justify-center gap-y-8 sm:mt-4 lg:hidden">
+          {characters.map((character) => (
+            <li
+              key={character.name}
+              className="flex basis-1/3 flex-col items-center gap-3 sm:basis-1/5"
+            >
+              <Image
+                src={character.image}
+                alt=""
+                width={160}
+                height={160}
+                sizes="(min-width: 640px) 128px, 96px"
+                className="h-24 w-24 object-contain drop-shadow-[0_14px_18px_rgba(3,45,96,0.15)] sm:h-32 sm:w-32"
+              />
+              <span className="rounded-full border border-[#061A40]/10 bg-white/80 px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.2em] text-[#061A40]/60 shadow-sm">
+                {character.name}
+              </span>
+            </li>
+          ))}
+        </ul>
 
 
         {/* =================================================
@@ -199,14 +206,14 @@ export default function Community() {
 
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
 
-            <p className="max-w-xl text-sm leading-6 text-[#061A40]/45">
+            <p className="max-w-xl text-sm leading-6 text-[#061A40]/60">
               Technology becomes more meaningful when people learn, experiment
               and build together.
             </p>
 
-            <div className="flex items-center gap-3 text-[9px] font-semibold uppercase tracking-[0.25em] text-[#0B5CAB]">
+            <div className="flex shrink-0 items-center gap-3 text-[9px] font-semibold uppercase tracking-[0.25em] text-[#0B5CAB]">
 
-              <span className="h-2 w-2 rounded-full bg-[#00A1E0]" />
+              <span className="h-2 w-2 shrink-0 rounded-full bg-[#00A1E0]" />
 
               Learn together • Build together
 

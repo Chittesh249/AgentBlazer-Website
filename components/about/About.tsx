@@ -32,13 +32,13 @@ export default function About() {
               tracking-[-0.08em]
               text-transparent
               sm:text-[14vw]
-              lg:text-[10vw]
+              lg:text-[min(10vw,10rem)]
             "
           >
             ABOUT
           </h2>
 
-          <span className="mt-4 hidden text-[10px] uppercase tracking-[0.35em] text-[#061A40]/30 lg:block">
+          <span className="mt-4 hidden text-[10px] uppercase tracking-[0.35em] text-[#061A40]/40 lg:block">
             WHO WE ARE
           </span>
         </div>
@@ -46,7 +46,7 @@ export default function About() {
         {/* ================================================
             MAIN CONTENT
         ================================================= */}
-        <div className="mt-12 grid flex-1 items-center gap-10 lg:mt-6 lg:grid-cols-[1.05fr_0.95fr]">
+        <div className="mt-10 grid flex-1 items-center gap-12 lg:mt-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
           {/* LEFT */}
           <div className="relative z-10">
             <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.35em] text-[#0B5CAB] sm:text-xs">
@@ -62,7 +62,7 @@ export default function About() {
                 leading-[0.9]
                 tracking-[-0.07em]
                 sm:text-[6.5vw]
-                lg:text-[5.2vw]
+                lg:text-[min(5.2vw,5.5rem)]
               "
             >
               WE LEARN
@@ -72,22 +72,22 @@ export default function About() {
 
               <br />
 
-              <span className="text-[#061A40]/15">WE BUILD.</span>
+              <span className="text-[#061A40]/25">WE BUILD.</span>
 
               <br />
 
-              <span className="text-[#061A40]/15">WE EXPERIMENT.</span>
+              <span className="text-[#061A40]/25">WE EXPERIMENT.</span>
             </h3>
 
             {/* Description */}
-            <div className="mt-10 max-w-2xl">
+            <div className="mt-10 max-w-2xl border-l-2 border-[#00A1E0]/40 pl-5 sm:pl-6">
               <p className="text-base font-medium leading-7 text-[#061A40]/75 sm:text-lg">
                 Salesforce Campus Club began with a simple idea: explore Salesforce&apos;s
                 fast-moving AI ecosystem together, instead of figuring it all
                 out alone.
               </p>
 
-              <p className="mt-4 text-sm leading-7 text-[#061A40]/55 sm:text-base">
+              <p className="mt-4 text-sm leading-7 text-[#061A40]/65 sm:text-base">
                 Today, that means workshops, hackathons, events, collaborative
                 projects, certification sessions and Agentforce builds. Whether
                 you&apos;re chasing a certification, building something for
@@ -95,14 +95,14 @@ export default function About() {
                 a place for you here.
               </p>
 
-              <p className="mt-4 text-sm leading-7 text-[#061A40]/55 sm:text-base">
+              <p className="mt-4 text-sm leading-7 text-[#061A40]/65 sm:text-base">
                 We learn faster when we build together. So we learn, compete,
                 experiment and figure things out as a community.
               </p>
             </div>
 
             {/* Keywords */}
-            <div className="mt-7 flex flex-wrap gap-2">
+            <ul className="mt-8 flex flex-wrap gap-2" aria-label="Focus areas">
               {[
                 "SALESFORCE",
                 "AGENTFORCE",
@@ -111,7 +111,7 @@ export default function About() {
                 "BUILD",
                 "COMMUNITY",
               ].map((item) => (
-                <span
+                <li
                   key={item}
                   className="
                     rounded-full
@@ -120,10 +120,10 @@ export default function About() {
                     bg-white/70
                     px-4
                     py-2
-                    text-[9px]
+                    text-[10px]
                     font-semibold
                     tracking-[0.18em]
-                    text-[#061A40]/50
+                    text-[#061A40]/60
                     shadow-sm
                     transition
                     hover:border-[#0B5CAB]/30
@@ -131,9 +131,9 @@ export default function About() {
                   "
                 >
                   {item}
-                </span>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
 
           {/* ================================================
@@ -152,10 +152,10 @@ export default function About() {
             {/* Appy */}
             <Image
               src="/images/Appy.png"
-              alt="Appy"
+              alt="Appy, a Salesforce mascot"
               width={500}
               height={500}
-              priority
+              sizes="(min-width: 1024px) 430px, (min-width: 640px) 380px, 280px"
               className="
                 relative
                 z-10
@@ -165,7 +165,7 @@ export default function About() {
                 drop-shadow-[0_25px_35px_rgba(3,45,96,0.18)]
                 transition
                 duration-700
-                hover:-translate-y-3
+                motion-safe:hover:-translate-y-3
                 sm:h-[380px]
                 sm:w-[380px]
                 lg:h-[430px]
@@ -174,7 +174,7 @@ export default function About() {
             />
 
             {/* Community label */}
-            <div className="absolute right-[0%] top-[8%] z-20 rounded-2xl border border-[#061A40]/10 bg-white/90 px-5 py-4 shadow-xl backdrop-blur-md">
+            <div className="absolute right-0 top-[4%] z-20 sm:top-[8%] rounded-2xl border border-[#061A40]/10 bg-white/90 px-5 py-4 shadow-xl backdrop-blur-md">
               <p className="text-[9px] uppercase tracking-[0.25em] text-[#0B5CAB]">
                 Community
               </p>
@@ -195,7 +195,7 @@ export default function About() {
             BOTTOM
         ================================================= */}
         <div className="mt-10 flex items-center justify-between border-t border-[#061A40]/10 pt-6">
-          <p className="hidden max-w-md text-xs leading-5 text-[#061A40]/35 sm:block">
+          <p className="hidden max-w-md text-xs leading-5 text-[#061A40]/50 sm:block">
             Learn something new. Build something meaningful. Find people who
             want to build with you.
           </p>
