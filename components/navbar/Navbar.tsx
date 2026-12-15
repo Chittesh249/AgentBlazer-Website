@@ -64,14 +64,18 @@ export default function Navbar({ open, onClose }: NavbarProps) {
      PREVENT BACKGROUND SCROLL
   ===================================================== */
   useEffect(() => {
-    if (open) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
+    if (!open) return;
+    // Reserve scrollbar space so hiding overflow causes no layout shift.
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+    const prevOverflow = document.body.style.overflow;
+    const prevPaddingRight = document.body.style.paddingRight;
+    document.body.style.overflow = "hidden";
+    if (scrollbarWidth > 0) {
+      document.body.style.paddingRight = `${scrollbarWidth}px`;
     }
-
     return () => {
-      document.body.style.overflow = "";
+      document.body.style.overflow = prevOverflow;
+      document.body.style.paddingRight = prevPaddingRight;
     };
   }, [open]);
 
@@ -83,9 +87,9 @@ export default function Navbar({ open, onClose }: NavbarProps) {
         z-[200]
         overflow-hidden
         bg-[#0A0F1D]
-        transition-all
-        duration-500
-        ease-[cubic-bezier(0.22,1,0.36,1)]
+        transition-[opacity,visibility]
+        duration-300
+        ease-out
         ${
           open
             ? "visible opacity-100"
@@ -175,9 +179,8 @@ export default function Navbar({ open, onClose }: NavbarProps) {
               uppercase
               tracking-[0.25em]
               text-white/70
-              backdrop-blur-md
-              transition
-              duration-300
+              transition-colors
+              duration-200
               hover:border-[#8FB8EE]/50
               hover:bg-white/[0.08]
               hover:text-white
@@ -208,24 +211,25 @@ export default function Navbar({ open, onClose }: NavbarProps) {
                   border-b
                   border-white/10
                   py-3
-                  transition-all
-                  duration-500
+                  transition-[opacity,transform]
+                  duration-300
+                  ease-out
                   sm:py-4
                   lg:py-3
                   ${
                     open
                       ? "translate-x-0 opacity-100"
-                      : "translate-x-8 opacity-0"
+                      : "translate-x-4 opacity-0"
                   }
                 `}
                 style={{
                   transitionDelay: open
-                    ? `${index * 60 + 100}ms`
+                    ? `${index * 35}ms`
                     : "0ms",
                 }}
               >
                 {/* Number */}
-                <span className="w-10 shrink-0 text-[9px] font-semibold tracking-[0.2em] text-white/20 transition duration-300 group-hover:text-[#8FB8EE] sm:w-16">
+                <span className="w-10 shrink-0 text-[9px] font-semibold tracking-[0.2em] text-white/20 transition-colors duration-200 group-hover:text-[#8FB8EE] sm:w-16">
                   {item.number}
                 </span>
 
@@ -237,8 +241,8 @@ export default function Navbar({ open, onClose }: NavbarProps) {
                     leading-[0.9]
                     tracking-[-0.055em]
                     text-white/70
-                    transition-all
-                    duration-300
+                    transition-[transform,color]
+                    duration-200
                     group-hover:translate-x-3
                     group-hover:text-white
                   "
@@ -250,13 +254,13 @@ export default function Navbar({ open, onClose }: NavbarProps) {
                 <span
                   className="
                     ml-auto
-                    mr-2
+                    translate-x-2
                     text-xl
                     text-[#8FB8EE]
                     opacity-0
-                    transition-all
-                    duration-300
-                    group-hover:mr-0
+                    transition-[opacity,transform]
+                    duration-200
+                    group-hover:translate-x-0
                     group-hover:opacity-100
                     sm:text-2xl
                   "

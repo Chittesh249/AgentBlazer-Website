@@ -91,8 +91,8 @@ export default function Landing() {
         <button
           onClick={() => setMenuOpen(true)}
           className="
+            flex lg:hidden
             group
-            flex
             items-center
             gap-3
             rounded-full
@@ -102,7 +102,7 @@ export default function Landing() {
             min-h-[44px]
             px-4
             py-2.5
-            backdrop-blur-md
+
             transition
             duration-300
             hover:border-[#8FB8EE]/50
@@ -179,7 +179,7 @@ export default function Landing() {
                 bg-white/[0.06]
                 px-5
                 py-3
-                backdrop-blur-md
+
                 transition
                 duration-300
                 hover:border-[#8FB8EE]/60
@@ -233,6 +233,7 @@ export default function Landing() {
                 height={600}
                 priority
                 className="
+                  mascot-float-soft
                   h-[350px]
                   w-[350px]
                   object-contain

@@ -57,8 +57,8 @@ export default function SiteHeader() {
           onClick={() => setMenuOpen(true)}
           aria-label="Open menu"
           className="
+            flex lg:hidden
             group
-            flex
             items-center
             gap-3
             rounded-full
@@ -67,7 +67,7 @@ export default function SiteHeader() {
             bg-white/5
             px-4
             py-2.5
-            backdrop-blur-md
+
             transition
             duration-300
             hover:border-[#8FB8EE]/50
