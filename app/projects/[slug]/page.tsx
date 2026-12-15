@@ -55,7 +55,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
         <div className="relative mx-auto max-w-[1400px] px-6 pb-16 pt-32 sm:px-10 lg:px-16 lg:pb-20">
           <Link
             href="/projects"
-            className="inline-flex min-h-11 items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.3em] text-white/50 transition duration-300 hover:text-[#8FB8EE] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8FB8EE] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0F1D]"
+            className="inline-flex min-h-11 items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-white/75 transition duration-300 hover:text-[#8FB8EE] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8FB8EE] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0F1D]"
           >
             <span aria-hidden="true">←</span>
             All projects
@@ -72,7 +72,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             >
               {project.category}
             </span>
-            <p className="relative text-[10px] font-semibold uppercase tracking-[0.35em] opacity-70">
+            <p className="relative text-[11px] font-semibold uppercase tracking-[0.35em] opacity-80">
               {project.category} · Salesforce Campus Club Build
             </p>
             <h1 className="relative mt-4 max-w-3xl text-4xl font-black uppercase leading-[0.95] tracking-[-0.04em] sm:text-6xl lg:text-7xl">
@@ -81,7 +81,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           </div>
 
           <div data-reveal>
-            <p className="mt-8 max-w-3xl text-base leading-8 text-white/70 sm:text-lg">
+            <p className="mt-8 max-w-3xl text-base leading-8 text-white/85 sm:text-lg">
               {project.description}
             </p>
 
@@ -89,7 +89,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
               {project.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-full border border-white/15 px-3 py-1.5 text-[10px] font-semibold tracking-[0.18em] text-white/60"
+                  className="rounded-full border border-white/25 px-3 py-1.5 text-[11px] font-semibold tracking-[0.18em] text-white/70"
                 >
                   {tag}
                 </span>
@@ -109,7 +109,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             data-reveal
           >
             <p
-              className="text-[10px] font-semibold uppercase tracking-[0.35em]"
+              className="text-[11px] font-semibold uppercase tracking-[0.35em]"
               style={{ color: project.accent }}
             >
               Highlights
@@ -121,7 +121,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
               {project.highlights.map((highlight) => (
                 <li
                   key={highlight}
-                  className="flex items-start gap-2.5 text-sm leading-6 text-white/60"
+                  className="flex items-start gap-2.5 text-sm leading-6 text-white/80"
                 >
                   <span
                     aria-hidden="true"
@@ -139,7 +139,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             data-reveal
           >
             <p
-              className="text-[10px] font-semibold uppercase tracking-[0.35em]"
+              className="text-[11px] font-semibold uppercase tracking-[0.35em]"
               style={{ color: project.accent }}
             >
               How it was built
@@ -157,7 +157,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                   >
                     {String(stepIndex + 1).padStart(2, "0")}
                   </span>
-                  <span className="text-sm leading-6 text-white/60">{step}</span>
+                  <span className="text-sm leading-6 text-white/80">{step}</span>
                 </li>
               ))}
             </ol>
@@ -173,11 +173,11 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             href={`/projects/${previousProject.slug}`}
             className="group flex min-h-11 flex-col rounded-[24px] border border-white/10 bg-[#111A2E] p-6 transition duration-300 hover:-translate-y-1 hover:border-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8FB8EE] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D1526]"
           >
-            <span className="text-[10px] font-semibold uppercase tracking-[0.3em] text-white/40">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.3em] text-white/65">
               ← Previous project
             </span>
             <span
-              className="mt-4 text-[9px] font-semibold uppercase tracking-[0.3em]"
+              className="mt-4 text-[11px] font-semibold uppercase tracking-[0.3em]"
               style={{ color: previousProject.accent }}
             >
               {previousProject.category}
@@ -185,7 +185,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             <span className="mt-2 text-2xl font-black uppercase leading-[0.95] tracking-[-0.04em]">
               {previousProject.title}
             </span>
-            <span className="mt-3 text-sm leading-6 text-white/50">
+            <span className="mt-3 text-sm leading-6 text-white/75">
               {previousProject.description}
             </span>
           </Link>
@@ -194,11 +194,11 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             href={`/projects/${nextProject.slug}`}
             className="group flex min-h-11 flex-col rounded-[24px] border border-white/10 bg-[#111A2E] p-6 transition duration-300 hover:-translate-y-1 hover:border-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8FB8EE] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D1526]"
           >
-            <span className="text-[10px] font-semibold uppercase tracking-[0.3em] text-white/40">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.3em] text-white/65">
               Next project →
             </span>
             <span
-              className="mt-4 text-[9px] font-semibold uppercase tracking-[0.3em]"
+              className="mt-4 text-[11px] font-semibold uppercase tracking-[0.3em]"
               style={{ color: nextProject.accent }}
             >
               {nextProject.category}
@@ -206,7 +206,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             <span className="mt-2 text-2xl font-black uppercase leading-[0.95] tracking-[-0.04em]">
               {nextProject.title}
             </span>
-            <span className="mt-3 text-sm leading-6 text-white/50">
+            <span className="mt-3 text-sm leading-6 text-white/75">
               {nextProject.description}
             </span>
           </Link>
@@ -216,19 +216,15 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
       {/* =====================================================
           CTA
       ===================================================== */}
-      <section className="relative overflow-hidden bg-[#0B5CAB] px-6 py-24 sm:px-10 lg:px-16">
+      <section className="bg-[#0B5CAB] relative overflow-hidden px-6 py-24 sm:px-10 lg:px-16">
         <div className="relative mx-auto max-w-4xl text-center" data-reveal>
-          <p className="text-[9px] uppercase tracking-[0.35em] text-white/55">
-            Have an idea?
-          </p>
-
           <h2 className="mt-5 text-6xl font-black leading-[0.84] tracking-[-0.07em] sm:text-8xl lg:text-[7vw]">
             BUILD
             <br />
             <span className="pb-3 pr-3 text-[#A8C8F0]">SOMETHING.</span>
           </h2>
 
-          <p className="mx-auto mt-7 max-w-xl text-sm leading-7 text-white/60 sm:text-base">
+          <p className="mx-auto mt-7 max-w-xl text-sm leading-7 text-white/85 sm:text-base">
             Find a team, experiment and turn your idea into something real
             with Salesforce Campus Club.
           </p>
@@ -237,7 +233,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             href="https://forms.cloud.microsoft/r/uayWukJAGZ"
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-8 inline-flex min-h-11 items-center gap-4 rounded-full bg-white px-7 py-4 text-sm font-bold text-[#141B2A] transition duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B5CAB]"
+            className="mt-8 inline-flex min-h-11 items-center gap-4 rounded-full bg-white px-7 py-4 text-sm font-bold text-[#141B2A] transition duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0F1D]"
           >
             JOIN SALESFORCE CAMPUS CLUB
             <span aria-hidden="true">→</span>

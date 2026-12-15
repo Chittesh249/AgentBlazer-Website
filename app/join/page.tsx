@@ -82,19 +82,6 @@ export default function JoinPage() {
 
         <div className="relative mx-auto flex min-h-[82vh] max-w-[1500px] flex-col justify-end px-6 pb-16 pt-32 sm:px-10 sm:pb-20 lg:px-16 lg:pb-24">
 
-          {/* Label */}
-
-          <div className="mb-7 flex items-center gap-3">
-
-            <span className="h-px w-10 bg-[#4A90D9]" />
-
-            <span className="text-[9px] uppercase tracking-[0.35em] text-white/40 sm:text-[10px]">
-              Salesforce Campus Club Recruitment
-            </span>
-
-          </div>
-
-
           {/* Heading */}
 
           <h1
@@ -131,7 +118,7 @@ export default function JoinPage() {
               connect around Salesforce, Agentforce, AI and technology.
             </p>
 
-            <p className="max-w-md text-sm leading-7 text-white/35">
+            <p className="max-w-md text-sm leading-7 text-white/70">
               You do not need to know everything before you join. Curiosity is
               enough to get started.
             </p>
@@ -157,7 +144,7 @@ export default function JoinPage() {
 
             <div>
 
-              <p className="text-[9px] font-semibold uppercase tracking-[0.35em] text-[#0B5CAB]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-[#0B5CAB]">
                 Why Salesforce Campus Club?
               </p>
 
@@ -173,7 +160,7 @@ export default function JoinPage() {
             </div>
 
 
-            <p className="max-w-xl text-base leading-8 text-[#141B2A]/55 sm:text-lg">
+            <p className="max-w-xl text-base leading-8 text-[#141B2A]/70 sm:text-lg">
               There is no single reason to join. Some people come to learn,
               some to build, some to compete and some simply want to meet
               people who are excited about the same things.
@@ -207,7 +194,7 @@ export default function JoinPage() {
 
                 <div className="flex items-start justify-between">
 
-                  <span className="text-[9px] font-semibold tracking-[0.2em] text-[#141B2A]/20">
+                  <span className="text-[11px] font-semibold tracking-[0.2em] text-[#141B2A]/60">
                     {reason.number}
                   </span>
 
@@ -223,7 +210,7 @@ export default function JoinPage() {
                   <span className="text-[#141B2A]/15">.</span>
                 </h3>
 
-                <p className="mt-4 text-sm leading-6 text-[#141B2A]/45">
+                <p className="mt-4 text-sm leading-6 text-[#141B2A]/70">
                   {reason.description}
                 </p>
 
@@ -259,7 +246,7 @@ export default function JoinPage() {
 
         <div className="relative mx-auto max-w-[1400px]">
 
-          <p className="text-[9px] font-semibold uppercase tracking-[0.35em] text-[#8FB8EE]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-[#8FB8EE]">
             Everyone is welcome
           </p>
 
@@ -289,7 +276,7 @@ export default function JoinPage() {
 
             <div>
 
-              <p className="max-w-xl text-lg leading-8 text-white/60 sm:text-xl">
+              <p className="max-w-xl text-lg leading-8 text-white/70 sm:text-xl">
                 You can join because you are interested in Salesforce. Or AI.
                 Or Agentforce. Or technology in general. You might want to
                 build something, earn a certification or simply find people
@@ -320,10 +307,10 @@ export default function JoinPage() {
                     bg-white/[0.03]
                     px-5
                     py-3
-                    text-[9px]
+                    text-[11px]
                     font-semibold
                     tracking-[0.2em]
-                    text-white/45
+                    text-white/70
                   "
                 >
                   {item}
@@ -350,7 +337,7 @@ export default function JoinPage() {
 
           <div data-reveal className="mb-12">
 
-            <p className="text-[9px] font-semibold uppercase tracking-[0.35em] text-[#0B5CAB]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-[#0B5CAB]">
               Getting started
             </p>
 
@@ -391,7 +378,7 @@ export default function JoinPage() {
                 "
               >
 
-                <span className="text-[10px] font-semibold tracking-[0.2em] text-[#0B5CAB]/50">
+                <span className="text-[11px] font-semibold tracking-[0.2em] text-[#0B5CAB]/60">
                   {step.number}
                 </span>
 
@@ -399,7 +386,7 @@ export default function JoinPage() {
                   {step.title}
                 </h3>
 
-                <p className="max-w-xl text-sm leading-6 text-[#141B2A]/45">
+                <p className="max-w-xl text-sm leading-6 text-[#141B2A]/70">
                   {step.description}
                 </p>
 
@@ -420,26 +407,11 @@ export default function JoinPage() {
 
       <section
         id="join"
-        className="relative overflow-hidden bg-[#0B5CAB] px-6 py-24 text-white sm:px-10 lg:px-16 lg:py-32"
+        className="bg-[#0B5CAB] relative overflow-hidden px-6 py-24 text-white sm:px-10 lg:px-16 lg:py-32"
       >
-
-        {/* Grid */}
-
-        <div
-          className="pointer-events-none absolute inset-0 opacity-[0.08]"
-          style={{
-            backgroundImage: `
-              linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px),
-              linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)
-            `,
-            backgroundSize: "65px 65px",
-          }}
-        />
-
-
         <div data-reveal className="relative mx-auto max-w-4xl text-center">
 
-          <p className="text-[9px] uppercase tracking-[0.35em] text-white/60">
+          <p className="text-[11px] uppercase tracking-[0.35em] text-white/70">
             Recruitment currently open
           </p>
 
@@ -502,10 +474,6 @@ export default function JoinPage() {
             </span>
 
           </a>
-
-          <p className="mt-4 text-[8px] uppercase tracking-[0.25em] text-white/30">
-            Opens Microsoft Forms
-          </p>
 
         </div>
       </section>

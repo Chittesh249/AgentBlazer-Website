@@ -55,7 +55,7 @@ export default async function PastEventPage({ params }: Props) {
         <div className="mx-auto max-w-[1100px]">
           <Link
             href="/events"
-            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/15 px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/60 transition duration-300 hover:border-white/40 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8FB8EE] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0F1D]"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/30 bg-white/5 px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/75 transition duration-300 hover:border-white/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8FB8EE] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0F1D]"
           >
             <span aria-hidden="true">←</span>
             All events
@@ -71,38 +71,32 @@ export default async function PastEventPage({ params }: Props) {
             >
               {event.type}
             </span>
-            <p className="relative text-[10px] font-bold uppercase tracking-[0.35em] opacity-80">
+            <p className="relative text-[11px] font-bold uppercase tracking-[0.35em] opacity-80">
               {event.when} · {event.type}
             </p>
           </div>
 
           <div className="mt-10">
-            <p
-              className="text-[10px] font-semibold uppercase tracking-[0.35em]"
-              style={{ color: event.accent }}
-            >
-              Past event
-            </p>
             <h1 className="mt-3 text-balance text-4xl font-black leading-[0.95] tracking-[-0.06em] sm:text-6xl">
               {event.title}
             </h1>
 
             <dl className="mt-8 grid max-w-md grid-cols-2 gap-4 border-t border-white/10 pt-5 text-sm">
               <div>
-                <dt className="text-[8px] font-semibold uppercase tracking-[0.25em] text-white/35">
+                <dt className="text-[11px] font-semibold uppercase tracking-[0.25em] text-white/55">
                   Type
                 </dt>
                 <dd className="mt-1 font-semibold text-white">{event.type}</dd>
               </div>
               <div>
-                <dt className="text-[8px] font-semibold uppercase tracking-[0.25em] text-white/35">
+                <dt className="text-[11px] font-semibold uppercase tracking-[0.25em] text-white/55">
                   When
                 </dt>
                 <dd className="mt-1 font-semibold text-white">{event.when}</dd>
               </div>
             </dl>
 
-            <p className="mt-8 max-w-2xl text-base leading-7 text-white/70 sm:text-lg sm:leading-8">
+            <p className="mt-8 max-w-2xl text-base leading-7 text-white/85 sm:text-lg sm:leading-8">
               {event.description}
             </p>
 
@@ -110,7 +104,7 @@ export default async function PastEventPage({ params }: Props) {
               {event.highlights.map((highlight) => (
                 <li
                   key={highlight}
-                  className="flex items-start gap-3 text-sm leading-6 text-white/60 sm:text-base"
+                  className="flex items-start gap-3 text-sm leading-6 text-white/80 sm:text-base"
                 >
                   <span
                     aria-hidden="true"
@@ -141,7 +135,7 @@ export default async function PastEventPage({ params }: Props) {
           >
             <Link
               href="/events"
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/15 px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/60 transition duration-300 hover:border-white/40 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8FB8EE] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0F1D]"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/30 bg-white/5 px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/75 transition duration-300 hover:border-white/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8FB8EE] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0F1D]"
             >
               <span aria-hidden="true">←</span>
               Back to events
@@ -154,7 +148,7 @@ export default async function PastEventPage({ params }: Props) {
             >
               <span>
                 <span
-                  className="block text-[9px] font-semibold uppercase tracking-[0.3em]"
+                  className="block text-[11px] font-semibold uppercase tracking-[0.3em]"
                   style={{ color: nextEvent.accent }}
                 >
                   Next past event

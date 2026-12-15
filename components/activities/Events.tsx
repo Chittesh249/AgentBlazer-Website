@@ -85,7 +85,7 @@ export default function Events() {
             </h2>
           </div>
 
-          <p className="max-w-sm text-sm leading-7 text-white/45 lg:pb-5 lg:text-base">
+          <p className="max-w-sm text-sm leading-7 text-white/70 lg:pb-5 lg:text-base">
             Workshops, build sessions and community experiences that turn
             curiosity into something real.
           </p>
@@ -127,11 +127,11 @@ export default function Events() {
 
                 <div className="flex items-center justify-between">
 
-                  <span className="text-xs text-white/25">
+                  <span className="text-xs text-white/60">
                     01
                   </span>
 
-                  <span className="text-[9px] font-semibold uppercase tracking-[0.35em] text-[#8FB8EE]">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.35em] text-[#8FB8EE]">
                     WORKSHOP
                   </span>
 
@@ -161,7 +161,7 @@ export default function Events() {
 
               <div className="mt-8 flex flex-col gap-6 sm:mt-12 sm:flex-row sm:items-end sm:justify-between">
 
-                <p className="max-w-md text-sm leading-6 text-white/40">
+                <p className="max-w-md text-sm leading-6 text-white/70">
                   Hands-on sessions exploring Salesforce, Agentforce and
                   AI-powered development.
                 </p>
@@ -178,7 +178,7 @@ export default function Events() {
                     border-white/10
                     px-5
                     py-3
-                    text-[9px]
+                    text-[11px]
                     font-semibold
                     uppercase
                     tracking-[0.3em]
@@ -234,11 +234,11 @@ export default function Events() {
 
                 <div className="flex items-center justify-between">
 
-                  <span className="text-xs text-white/25">
+                  <span className="text-xs text-white/60">
                     {event.number}
                   </span>
 
-                  <span className="text-[9px] font-semibold uppercase tracking-[0.3em] text-white/35">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.3em] text-white/60">
                     {event.type}
                   </span>
 
@@ -250,7 +250,7 @@ export default function Events() {
                     {event.title}
                   </h3>
 
-                  <p className="mt-3 max-w-lg text-sm leading-6 text-white/35">
+                  <p className="mt-3 max-w-lg text-sm leading-6 text-white/70">
                     {event.description}
                   </p>
 
@@ -272,7 +272,7 @@ export default function Events() {
                       rounded-full
                       border
                       border-white/10
-                      text-white/30
+                      text-white/60
                       transition-all
                       duration-300
                       group-hover:border-[#8FB8EE]/40
@@ -299,13 +299,9 @@ export default function Events() {
 
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
 
-            <p className="max-w-lg text-sm leading-6 text-white/30">
+            <p className="max-w-lg text-sm leading-6 text-white/60">
               Something new is always happening inside Salesforce Campus Club.
             </p>
-
-            <span className="text-[9px] font-semibold uppercase tracking-[0.35em] text-[#8FB8EE]">
-              Learn • Build • Experiment
-            </span>
 
           </div>
 

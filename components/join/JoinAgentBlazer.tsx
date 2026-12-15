@@ -1,22 +1,11 @@
 
+
 export default function JoinAgentblazer() {
   return (
     <section
       id="join"
-      className="relative overflow-hidden bg-[#0B5CAB] px-6 py-24 sm:px-10 md:py-28 lg:px-16"
+      className="bg-[#0B5CAB] relative overflow-hidden px-6 py-24 sm:px-10 md:py-28 lg:px-16"
     >
-      {/* Background grid */}
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.12]"
-        style={{
-          backgroundImage: `
-            linear-gradient(rgba(255,255,255,0.35) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255,255,255,0.35) 1px, transparent 1px)
-          `,
-          backgroundSize: "55px 55px",
-        }}
-      />
-
       {/* Glows */}
       
 
@@ -24,10 +13,6 @@ export default function JoinAgentblazer() {
 
       {/* Content */}
       <div data-reveal className="relative mx-auto flex max-w-7xl flex-col items-center text-center">
-        <p className="mb-5 text-sm font-semibold tracking-[0.3em] text-white/70">
-          SALESFORCE CAMPUS CLUB
-        </p>
-
         <h2 data-parallax="0.08" className="max-w-5xl text-[clamp(3.5rem,9vw,8.5rem)] font-black leading-[0.9] tracking-[-0.06em] text-white">
           READY TO
           <br />

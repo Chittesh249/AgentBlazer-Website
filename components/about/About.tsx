@@ -33,10 +33,6 @@ export default function About() {
           >
             ABOUT
           </h2>
-
-          <span className="mt-4 hidden text-[10px] uppercase tracking-[0.35em] text-[#141B2A]/30 lg:block">
-            WHO WE ARE
-          </span>
         </div>
 
         {/* ================================================
@@ -45,14 +41,11 @@ export default function About() {
         <div data-reveal className="mt-12 grid flex-1 items-center gap-10 lg:mt-6 lg:grid-cols-[1.05fr_0.95fr]">
           {/* LEFT */}
           <div className="relative z-10">
-            <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.35em] text-[#0B5CAB] sm:text-xs">
-              More than a club.
-            </p>
-
             {/* Main statement */}
             <h3
               className="
                 max-w-5xl
+                text-[#1E4E9C]
                 text-[8vw]
                 font-black
                 leading-[0.9]
@@ -64,15 +57,15 @@ export default function About() {
               WE LEARN
               <br />
 
-              <span className="text-[#0B5CAB]">TOGETHER.</span>
+              <span className="text-[#1E4E9C]">TOGETHER.</span>
 
               <br />
 
-              <span className="text-[#141B2A]/15">WE BUILD.</span>
+              <span className="text-[#1E4E9C]">WE BUILD.</span>
 
               <br />
 
-              <span className="text-[#141B2A]/15">WE EXPERIMENT.</span>
+              <span className="text-[#1E4E9C]">WE EXPERIMENT.</span>
             </h3>
 
             {/* Description */}
@@ -83,7 +76,7 @@ export default function About() {
                 out alone.
               </p>
 
-              <p className="mt-4 text-sm leading-7 text-[#141B2A]/55 sm:text-base">
+              <p className="mt-4 text-sm leading-7 text-[#141B2A]/70 sm:text-base">
                 Today, that means workshops, hackathons, events, collaborative
                 projects, certification sessions and Agentforce builds. Whether
                 you&apos;re chasing a certification, building something for
@@ -91,7 +84,7 @@ export default function About() {
                 a place for you here.
               </p>
 
-              <p className="mt-4 text-sm leading-7 text-[#141B2A]/55 sm:text-base">
+              <p className="mt-4 text-sm leading-7 text-[#141B2A]/70 sm:text-base">
                 We learn faster when we build together. So we learn, compete,
                 experiment and figure things out as a community.
               </p>
@@ -116,10 +109,10 @@ export default function About() {
                     bg-white/70
                     px-4
                     py-2
-                    text-[9px]
+                    text-[11px]
                     font-semibold
                     tracking-[0.18em]
-                    text-[#141B2A]/50
+                    text-[#141B2A]/70
                     shadow-sm
                     transition
                     hover:border-[#0B5CAB]/30
@@ -172,7 +165,7 @@ export default function About() {
 
             {/* Community label */}
             <div className="absolute right-[0%] top-[8%] z-20 rounded-2xl border border-[#141B2A]/10 bg-white/90 px-5 py-4 shadow-xl backdrop-blur-md">
-              <p className="text-[9px] uppercase tracking-[0.25em] text-[#0B5CAB]">
+              <p className="text-[11px] uppercase tracking-[0.25em] text-[#0B5CAB]">
                 Community
               </p>
 
@@ -182,7 +175,7 @@ export default function About() {
             </div>
 
             {/* Curiosity label */}
-            <div className="absolute bottom-[8%] left-[0%] z-20 rounded-full border border-[#141B2A]/10 bg-white/90 px-4 py-2 text-[9px] font-semibold uppercase tracking-[0.2em] text-[#141B2A]/50 shadow-lg backdrop-blur-md">
+            <div className="absolute bottom-[8%] left-[0%] z-20 rounded-full border border-[#141B2A]/10 bg-white/90 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#141B2A]/70 shadow-lg backdrop-blur-md">
               Curiosity → Creation
             </div>
           </div>
@@ -192,16 +185,10 @@ export default function About() {
             BOTTOM
         ================================================= */}
         <div className="mt-10 flex items-center justify-between border-t border-[#141B2A]/10 pt-6">
-          <p className="hidden max-w-md text-xs leading-5 text-[#141B2A]/35 sm:block">
+          <p className="hidden max-w-md text-sm leading-6 text-[#141B2A]/70 sm:block">
             Learn something new. Build something meaningful. Find people who
             want to build with you.
           </p>
-
-          <div className="ml-auto flex items-center gap-3 text-[9px] font-semibold uppercase tracking-[0.25em] text-[#0B5CAB]">
-            <span className="h-2 w-2 rounded-full bg-[#4A90D9]" />
-
-            Community • Collaboration • Growth
-          </div>
         </div>
       </div>
     </section>

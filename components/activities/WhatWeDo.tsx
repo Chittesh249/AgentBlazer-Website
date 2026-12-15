@@ -68,11 +68,7 @@ export default function WhatWEDo() {
 
           <div>
 
-            <p className="text-[10px] font-semibold uppercase tracking-[0.35em] text-[#8FB8EE] sm:text-xs">
-              How we grow
-            </p>
-
-            <h2 data-parallax="0.08" className="mt-5 text-[17vw] font-black leading-[0.9] tracking-[-0.08em] sm:text-[13vw] lg:text-[9vw] pb-2">
+            <h2 data-parallax="0.08" className="text-[17vw] font-black leading-[0.9] tracking-[-0.08em] sm:text-[13vw] lg:text-[9vw] pb-2">
                 WHAT
                 <br />
 
@@ -85,7 +81,7 @@ export default function WhatWEDo() {
 
           <div className="flex items-end lg:pb-5">
 
-            <p className="max-w-md text-sm leading-7 text-white/45 sm:text-base">
+            <p className="max-w-md text-sm leading-7 text-white/70 sm:text-base">
               Salesforce Campus Club is built around learning through action. From
               workshops and experiments to projects and competitions, there is
               always something to explore.
@@ -182,7 +178,7 @@ export default function WhatWEDo() {
                     `}
                   >
 
-                    <p className="text-sm leading-6 text-white/55">
+                    <p className="text-sm leading-6 text-white/70">
                       {activity.description}
                     </p>
 
@@ -196,14 +192,14 @@ export default function WhatWEDo() {
                             border
                             px-3
                             py-1.5
-                            text-[8px]
+                            text-[11px]
                             font-semibold
                             tracking-[0.18em]
                             transition-colors
                             ${
                               isActive
                                 ? "border-[#8FB8EE]/20 bg-[#8FB8EE]/5 text-[#8FB8EE]"
-                                : "border-[#8FB8EE]/20 bg-[#8FB8EE]/5 text-[#8FB8EE] lg:border-white/10 lg:bg-transparent lg:text-white/25"
+                                : "border-[#8FB8EE]/20 bg-[#8FB8EE]/5 text-[#8FB8EE] lg:border-white/10 lg:bg-transparent lg:text-white/60"
                             }
                           `}
                         >
@@ -228,13 +224,9 @@ export default function WhatWEDo() {
             BOTTOM STATEMENT
         ================================================= */}
 
-        <div className="mt-16 flex flex-col gap-5 border-t border-white/10 pt-7 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-16 flex flex-col gap-5 border-t border-white/10 pt-7 sm:flex-row sm:items-center sm:justify-end">
 
-          <p className="text-[10px] uppercase tracking-[0.3em] text-white/25">
-            Community • Collaboration • Growth
-          </p>
-
-          <Link href="/events" className="inline-flex min-h-[44px] max-w-sm items-center text-xs leading-5 text-white/30 transition hover:text-[#8FB8EE] sm:text-right">
+          <Link href="/events" className="inline-flex min-h-[44px] max-w-sm items-center text-sm leading-6 text-white/60 transition hover:text-[#8FB8EE] sm:text-right">
             Every activity is an opportunity to discover something new. →
           </Link>
 

@@ -76,15 +76,6 @@ export default function AboutPage() {
         />
 
         <div className="relative mx-auto flex min-h-[82vh] max-w-[1600px] flex-col justify-end px-6 pb-16 pt-32 sm:px-10 sm:pb-20 lg:px-16 lg:pb-24">
-          {/* Label */}
-          <div className="mb-7 flex items-center gap-3">
-            <span className="h-px w-10 bg-[#4A90D9]" />
-
-            <span className="text-[9px] uppercase tracking-[0.35em] text-white/40 sm:text-[10px]">
-              The story behind Salesforce Campus Club
-            </span>
-          </div>
-
           {/* Heading */}
           <h1
             data-reveal
@@ -108,7 +99,7 @@ export default function AboutPage() {
               </span>
             </h2>
 
-            <p className="max-w-md text-sm leading-7 text-white/40">
+            <p className="max-w-md text-sm leading-7 text-white/70">
               Salesforce moves fast. AI moves even faster. Salesforce Campus Club exists
               so exploring both does not have to be something you do alone.
             </p>
@@ -123,7 +114,7 @@ export default function AboutPage() {
         <div className="mx-auto grid max-w-[1500px] gap-16 lg:grid-cols-[0.75fr_1.25fr] lg:items-center">
           {/* Left */}
           <div data-reveal>
-            <p className="mb-5 text-[9px] font-semibold uppercase tracking-[0.35em] text-[#0B5CAB]">
+            <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.35em] text-[#0B5CAB]">
               Why we started
             </p>
 
@@ -145,14 +136,14 @@ export default function AboutPage() {
               tutorials.
             </p>
 
-            <p className="mt-7 max-w-3xl text-base leading-8 text-[#141B2A]/55">
+            <p className="mt-7 max-w-3xl text-base leading-8 text-[#141B2A]/70">
               What started as shared learning became much more than meeting
               up. We started running workshops, hosting hackathons, organizing
               events, working on collaborative projects, swapping
               certification notes and experimenting with Agentforce.
             </p>
 
-            <p className="mt-5 max-w-3xl text-base leading-8 text-[#141B2A]/55">
+            <p className="mt-5 max-w-3xl text-base leading-8 text-[#141B2A]/70">
               Sometimes that even means arguing about the best way to structure
               a Flow.
             </p>
@@ -162,7 +153,7 @@ export default function AboutPage() {
               {["TRAILHEAD", "SALESFORCE", "AI", "AGENTFORCE"].map((item) => (
                 <span
                   key={item}
-                  className="rounded-full border border-[#141B2A]/10 bg-white px-4 py-2 text-[9px] font-semibold tracking-[0.2em] text-[#141B2A]/50"
+                  className="rounded-full border border-[#141B2A]/10 bg-white px-4 py-2 text-[11px] font-semibold tracking-[0.2em] text-[#141B2A]/70"
                 >
                   {item}
                 </span>
@@ -192,7 +183,7 @@ export default function AboutPage() {
           {/* Heading */}
           <div data-reveal className="mb-14 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
             <div>
-              <p className="mb-5 text-[9px] font-semibold uppercase tracking-[0.35em] text-[#8FB8EE]">
+              <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.35em] text-[#8FB8EE]">
                 What we do
               </p>
 
@@ -205,7 +196,7 @@ export default function AboutPage() {
               </h2>
             </div>
 
-            <p className="max-w-sm text-sm leading-7 text-white/35">
+            <p className="max-w-sm text-sm leading-7 text-white/70">
               Learning is only the beginning. We create spaces to experiment,
               compete, collaborate and build.
             </p>
@@ -233,7 +224,7 @@ export default function AboutPage() {
                   {activity.title}
                 </h3>
 
-                <p className="mt-4 max-w-sm text-sm leading-6 text-white/35">
+                <p className="mt-4 max-w-sm text-sm leading-6 text-white/70">
                   {activity.description}
                 </p>
               </div>
@@ -274,7 +265,7 @@ export default function AboutPage() {
 
           {/* Text */}
           <div data-reveal>
-            <p className="mb-5 text-[9px] font-semibold uppercase tracking-[0.35em] text-[#0B5CAB]">
+            <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.35em] text-[#0B5CAB]">
               Who&apos;s here
             </p>
 
@@ -284,14 +275,14 @@ export default function AboutPage() {
               <span className="text-[#0B5CAB]">REASONS.</span>
             </h2>
 
-            <p className="mt-8 max-w-2xl text-base leading-8 text-[#141B2A]/55 sm:text-lg">
+            <p className="mt-8 max-w-2xl text-base leading-8 text-[#141B2A]/70 sm:text-lg">
               Some of us are chasing certifications. Some just want to build
               something cool for a resume or ship a project we can actually
               point to. A few are genuinely obsessed with where AI agents are
               headed.
             </p>
 
-            <p className="mt-5 max-w-2xl text-base leading-8 text-[#141B2A]/55 sm:text-lg">
+            <p className="mt-5 max-w-2xl text-base leading-8 text-[#141B2A]/70 sm:text-lg">
               All of that is welcome here. You don&apos;t need to know what a
               Flow is to get involved.
             </p>
@@ -300,7 +291,7 @@ export default function AboutPage() {
               {memberTypes.map((type) => (
                 <span
                   key={type}
-                  className="rounded-full border border-[#141B2A]/10 bg-white px-4 py-2 text-[9px] font-semibold tracking-[0.18em] text-[#141B2A]/50"
+                  className="rounded-full border border-[#141B2A]/10 bg-white px-4 py-2 text-[11px] font-semibold tracking-[0.18em] text-[#141B2A]/70"
                 >
                   {type}
                 </span>
@@ -327,7 +318,7 @@ export default function AboutPage() {
         />
 
         <div data-reveal className="relative mx-auto max-w-[1250px] text-center">
-          <p className="text-[9px] font-semibold uppercase tracking-[0.35em] text-white/60">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-white/70">
             Why we keep going
           </p>
 
@@ -353,7 +344,7 @@ export default function AboutPage() {
       ===================================================== */}
       <section className="relative overflow-hidden bg-[#F7F4EE] px-6 py-24 sm:px-10 lg:px-16 lg:py-28">
         <div data-reveal className="mx-auto flex max-w-[1200px] flex-col items-center text-center">
-          <p className="text-[9px] font-semibold uppercase tracking-[0.35em] text-[#0B5CAB]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-[#0B5CAB]">
             Curious?
           </p>
 
@@ -366,7 +357,7 @@ export default function AboutPage() {
             </span>
           </h2>
 
-          <p className="mt-8 max-w-xl text-base leading-7 text-[#141B2A]/50 sm:text-lg">
+          <p className="mt-8 max-w-xl text-base leading-7 text-[#141B2A]/70 sm:text-lg">
             Curious about Salesforce, AI agents, or just want to hang out with
             people building things?
           </p>

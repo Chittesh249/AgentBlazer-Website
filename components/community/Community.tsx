@@ -63,12 +63,8 @@ export default function Community() {
 
           <div>
 
-            <p className="text-[10px] font-semibold uppercase tracking-[0.35em] text-[#0B5CAB] sm:text-xs">
-              The people behind the ideas
-            </p>
-
             <h2 data-parallax="0.1"
-                className="mt-5 max-w-full overflow-visible pb-4 text-[13vw] font-black leading-[0.9] tracking-[-0.06em] sm:text-[14vw] md:text-[12vw] lg:text-[9vw]">
+                className="max-w-full overflow-visible pb-4 text-[13vw] font-black leading-[0.9] tracking-[-0.06em] sm:text-[14vw] md:text-[12vw] lg:text-[9vw]">
                 THE
                 <br />
 
@@ -79,7 +75,7 @@ export default function Community() {
 
           </div>
 
-          <p className="mb-2 hidden max-w-xs text-right text-sm leading-6 text-[#141B2A]/40 lg:block">
+          <p className="mb-2 hidden max-w-xs text-right text-sm leading-6 text-[#141B2A]/70 lg:block">
             A community built around curiosity, collaboration and the
             willingness to create something new.
           </p>
@@ -104,7 +100,7 @@ export default function Community() {
 
           <div className="absolute left-1/2 top-1/2 z-20 w-[250px] -translate-x-1/2 -translate-y-1/2 text-center sm:w-[330px]">
 
-            <p className="text-[9px] font-semibold uppercase tracking-[0.3em] text-[#0B5CAB]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#0B5CAB]">
               One community
             </p>
 
@@ -159,7 +155,7 @@ export default function Community() {
 
                 {/* Name */}
 
-                <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-2 whitespace-nowrap rounded-full border border-[#141B2A]/10 bg-white/90 px-3 py-1.5 text-[8px] font-semibold uppercase tracking-[0.2em] text-[#141B2A]/50 opacity-0 shadow-md backdrop-blur-md transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-2 whitespace-nowrap rounded-full border border-[#141B2A]/10 bg-white/90 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#141B2A]/60 opacity-0 shadow-md backdrop-blur-md transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
                   {character.name}
                 </div>
 
@@ -202,18 +198,10 @@ export default function Community() {
 
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
 
-            <p className="max-w-xl text-sm leading-6 text-[#141B2A]/45">
+            <p className="max-w-xl text-sm leading-6 text-[#141B2A]/70">
               Technology becomes more meaningful when people learn, experiment
               and build together.
             </p>
-
-            <div className="flex items-center gap-3 text-[9px] font-semibold uppercase tracking-[0.25em] text-[#0B5CAB]">
-
-              <span className="h-2 w-2 rounded-full bg-[#4A90D9]" />
-
-              Learn together • Build together
-
-            </div>
 
           </div>
 

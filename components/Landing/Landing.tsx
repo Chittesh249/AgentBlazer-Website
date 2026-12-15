@@ -134,7 +134,7 @@ export default function Landing() {
 
                 <span className="h-px w-8 bg-[#4A90D9]" />
 
-              <span className="text-[10px] font-medium uppercase tracking-[0.3em] text-white/40 sm:text-xs">
+              <span className="text-[11px] font-medium uppercase tracking-[0.3em] text-white/60 sm:text-xs">
                 Amrita Vishwa Vidyapeetham, Coimbatore Campus
               </span>
 
@@ -156,7 +156,7 @@ export default function Landing() {
 
 
             {/* Description */}
-            <p className="mt-10 max-w-lg text-sm leading-7 text-white/50 sm:text-base">
+            <p className="mt-10 max-w-lg text-sm leading-7 text-white/70 sm:text-base">
               Empowering the next generation of{" "}
               <span className="text-white/80">AI</span> &{" "}
               <span className="text-white/80">Salesforce</span> innovators
@@ -171,27 +171,35 @@ export default function Landing() {
                 group
                 mt-8
                 inline-flex
+                min-h-[48px]
                 items-center
                 gap-4
                 rounded-full
-                border
-                border-white/20
-                bg-white/[0.06]
-                px-5
-                py-3
-
+                bg-white
+                px-7
+                py-3.5
+                text-[#0A0F1D]
+                font-bold
+                shadow-lg
+                shadow-black/20
                 transition
                 duration-300
-                hover:border-[#8FB8EE]/60
-                hover:bg-[#4A90D9]/10
+                hover:-translate-y-0.5
+                hover:shadow-xl
+                hover:shadow-black/30
+                focus-visible:outline-none
+                focus-visible:ring-2
+                focus-visible:ring-[#8FB8EE]
+                focus-visible:ring-offset-2
+                focus-visible:ring-offset-[#0A0F1D]
               "
             >
 
-              <span className="text-xs font-semibold uppercase tracking-[0.2em]">
+              <span className="text-xs font-bold uppercase tracking-[0.2em]">
                 Explore the Club
               </span>
 
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#0A0F1D] transition duration-300 group-hover:translate-x-1">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#0A0F1D] text-white transition duration-300 group-hover:translate-x-1">
                 →
               </span>
 
@@ -260,23 +268,11 @@ export default function Landing() {
           BOTTOM
       ===================================================== */}
 
-      <div className="absolute bottom-6 left-6 right-6 z-20 flex items-center justify-between sm:left-10 sm:right-10 lg:left-16 lg:right-16">
+      <div className="absolute bottom-6 left-6 right-6 z-20 flex items-center justify-end sm:left-10 sm:right-10 lg:left-16 lg:right-16">
 
-        <p className="text-[9px] uppercase tracking-[0.3em] text-white/25">
-          Community • Collaboration • Growth
-        </p>
-
-        <div className="flex items-center gap-3">
-
-          <span className="hidden text-[9px] uppercase tracking-[0.3em] text-white/25 sm:block">
-            Explore
-          </span>
-
-          <span className="flex h-8 w-8 animate-bounce items-center justify-center rounded-full border border-white/10 text-xs text-white/50">
-            ↓
-          </span>
-
-        </div>
+        <span className="flex h-8 w-8 animate-bounce items-center justify-center rounded-full border border-white/10 text-xs text-white/60">
+          ↓
+        </span>
 
       </div>
 

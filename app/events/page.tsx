@@ -118,7 +118,7 @@ export default function EventsPage() {
               {event.category}
             </span>
             <div className="relative z-10">
-              <p className="text-[9px] font-bold uppercase tracking-[0.35em] opacity-70">
+              <p className="text-[11px] font-bold uppercase tracking-[0.35em] opacity-80">
                 {event.format}
               </p>
               <h3 className="mt-3 text-balance text-3xl font-black uppercase leading-[0.95] tracking-[-0.05em] sm:text-5xl sm:leading-[0.9]">
@@ -134,22 +134,22 @@ export default function EventsPage() {
           </div>
 
           <div className="flex flex-1 flex-col p-5 sm:p-7">
-            <p className="text-sm leading-6 text-white/70 sm:text-base sm:leading-7">{event.description}</p>
+            <p className="text-sm leading-6 text-white/90 sm:text-base sm:leading-7">{event.description}</p>
 
             <dl className="mt-5 grid grid-cols-2 gap-4 border-t border-white/10 pt-4 text-sm sm:mt-6 sm:pt-5">
               <div>
-                <dt className="text-[8px] font-semibold uppercase tracking-[0.25em] text-white/35">Format</dt>
+                <dt className="text-[11px] font-semibold uppercase tracking-[0.25em] text-white/55">Format</dt>
                 <dd className="mt-1 font-semibold text-white">{event.format}</dd>
               </div>
               <div>
-                <dt className="text-[8px] font-semibold uppercase tracking-[0.25em] text-white/35">For</dt>
+                <dt className="text-[11px] font-semibold uppercase tracking-[0.25em] text-white/55">For</dt>
                 <dd className="mt-1 font-semibold text-white">{event.who}</dd>
               </div>
             </dl>
 
             <ul className="mt-5 space-y-2 sm:mt-6 sm:space-y-2.5">
               {event.highlights.map((highlight) => (
-                <li key={highlight} className="flex items-start gap-3 text-[13px] leading-5 text-white/60 sm:text-sm sm:leading-6">
+                <li key={highlight} className="flex items-start gap-3 text-sm leading-6 text-white/80">
                   <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: event.accent }} />
                   <span>{highlight}</span>
                 </li>
@@ -194,13 +194,6 @@ export default function EventsPage() {
         
 
         <div ref={heroContentRef} className="relative mx-auto max-w-[1500px] px-6 pb-16 pt-32 will-change-transform sm:px-10 sm:pb-20 lg:px-16">
-          <div className="flex items-center gap-3">
-            <span className="h-px w-8 bg-[#4A90D9]" />
-            <span className="text-[9px] uppercase tracking-[0.35em] text-white/40 sm:text-[10px]">
-              Salesforce Campus Club Activities
-            </span>
-          </div>
-
           <div data-reveal className="mt-8 grid items-end gap-8 lg:grid-cols-[1fr_0.45fr]">
             <h1
               className="
@@ -217,9 +210,9 @@ export default function EventsPage() {
               <span className="pb-2 pr-4 text-[#8FB8EE]">HAPPENING?</span>
             </h1>
 
-            <p className="max-w-md pb-2 text-sm leading-6 text-white/40 sm:text-base">
+            <p className="max-w-md pb-2 text-sm leading-6 text-white/75 sm:text-base">
               Workshops, build sessions, hackathons and community meetups —
-              spaces to learn, build and connect. Keep scrolling.
+              spaces to learn, build and connect.
             </p>
           </div>
         </div>
@@ -232,9 +225,6 @@ export default function EventsPage() {
         <div className="relative mx-auto max-w-[1500px]">
           <div className="flex flex-col gap-6 border-b border-white/10 pb-8 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <p className="text-[9px] font-semibold uppercase tracking-[0.35em] text-[#8FB8EE]">
-                Explore
-              </p>
               <h2 className="mt-2 text-5xl font-black leading-none tracking-[-0.06em] sm:text-6xl lg:text-7xl">
                 EVENTS.
               </h2>
@@ -260,10 +250,7 @@ export default function EventsPage() {
                 <div aria-hidden="true" className="w-[2vw] shrink-0" />
               </div>
 
-              <p className="relative mt-8 text-center text-[10px] font-semibold uppercase tracking-[0.3em] text-white/40">
-                Keep scrolling to travel sideways
-              </p>
-              <div className="relative mx-auto mt-4 h-[3px] w-52 overflow-hidden rounded-full bg-white/15" aria-hidden="true">
+              <div className="relative mx-auto mt-8 h-[3px] w-52 overflow-hidden rounded-full bg-white/15" aria-hidden="true">
                 <div ref={progressBarRef} className="h-full w-full origin-left bg-[#8FB8EE]" style={{ transform: "scaleX(0)" }} />
               </div>
             </div>
@@ -279,13 +266,10 @@ export default function EventsPage() {
         <div className="mx-auto max-w-[1400px]">
           <div data-reveal className="flex flex-col gap-6 border-b border-white/10 pb-8 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.35em] text-[#8FB8EE]">
-                Archive
-              </p>
               <h2 className="mt-3 text-5xl font-black leading-none tracking-[-0.05em] sm:text-6xl" data-parallax="0.06">
                 PAST EVENTS.
               </h2>
-              <p className="mt-3 text-[10px] font-semibold uppercase tracking-[0.3em] text-white/30">
+              <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-white/65">
                 {String(pastEvents.filter((e) => archiveFilter === "ALL" || e.type === archiveFilter).length).padStart(2, "0")} conducted sessions
               </p>
             </div>
@@ -297,10 +281,10 @@ export default function EventsPage() {
                   type="button"
                   aria-pressed={archiveFilter === filter}
                   onClick={() => setArchiveFilter(filter)}
-                  className={`inline-flex min-h-11 items-center justify-center rounded-full border px-4 py-2.5 text-[10px] font-semibold tracking-[0.18em] transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8FB8EE] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D1526] ${
+                  className={`inline-flex min-h-11 items-center justify-center rounded-full border px-5 py-2.5 text-xs tracking-[0.18em] transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8FB8EE] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D1526] ${
                     archiveFilter === filter
-                      ? "border-[#8FB8EE]/60 bg-[#4A90D9]/15 text-[#8FB8EE]"
-                      : "border-white/15 text-white/50 hover:border-white/40 hover:text-white"
+                      ? "border-white bg-white font-bold text-[#0A0F1D]"
+                      : "border-white/30 bg-white/5 font-semibold text-white/75 hover:border-white/50 hover:text-white"
                   }`}
                 >
                   {filter}
@@ -326,22 +310,22 @@ export default function EventsPage() {
                     <span aria-hidden="true" className="pointer-events-none absolute right-3 top-2 select-none text-4xl font-black uppercase leading-none opacity-15">
                       {event.type}
                     </span>
-                    <p className="relative text-[9px] font-bold uppercase tracking-[0.3em] opacity-80">
+                    <p className="relative text-[11px] font-bold uppercase tracking-[0.3em] opacity-80">
                       {event.when}
                     </p>
                   </Link>
 
                   <div className="flex flex-1 flex-col p-6">
-                    <p className="text-[9px] font-semibold uppercase tracking-[0.3em]" style={{ color: event.accent }}>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.3em]" style={{ color: event.accent }}>
                       {event.type}
                     </p>
                     <h3 className="mt-2.5 text-xl font-black leading-tight tracking-[-0.03em]">
                       {event.title}
                     </h3>
-                    <p className="mt-3 text-sm leading-6 text-white/55">{event.description}</p>
+                    <p className="mt-3 text-sm leading-6 text-white/80">{event.description}</p>
                     <ul className="mt-4 space-y-2">
                       {event.highlights.map((highlight) => (
-                        <li key={highlight} className="flex items-start gap-2.5 text-[13px] leading-5 text-white/45">
+                        <li key={highlight} className="flex items-start gap-2.5 text-[13px] leading-5 text-white/75">
                           <span aria-hidden="true" className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: event.accent }} />
                           <span>{highlight}</span>
                         </li>
@@ -357,29 +341,13 @@ export default function EventsPage() {
       {/* =====================================================
           CTA
       ===================================================== */}
-      <section className="relative overflow-hidden bg-[#0B5CAB] px-6 py-20 sm:px-10 lg:px-16">
-        
-        <div
-          className="pointer-events-none absolute inset-0 opacity-[0.08]"
-          style={{
-            backgroundImage: `
-              linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px),
-              linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)
-            `,
-            backgroundSize: "65px 65px",
-          }}
-        />
-
+      <section className="bg-[#0B5CAB] relative overflow-hidden px-6 py-20 sm:px-10 lg:px-16">
         <div className="relative mx-auto flex max-w-[1100px] flex-col items-center text-center">
-          <p className="text-[9px] uppercase tracking-[0.35em] text-white/55">
-            Bring an idea
-          </p>
-
           <h2 className="mt-4 text-5xl font-black leading-[0.85] tracking-[-0.07em] sm:text-7xl lg:text-8xl">
             BUILD <span className="pb-2 pr-2 text-[#A8C8F0]">SOMETHING.</span>
           </h2>
 
-          <p className="mt-6 max-w-xl text-sm leading-6 text-white/60">
+          <p className="mt-6 max-w-xl text-sm leading-6 text-white/85">
             Find a team, experiment and turn an idea into something real.
           </p>
 
@@ -387,7 +355,7 @@ export default function EventsPage() {
             href="https://forms.cloud.microsoft/r/uayWukJAGZ"
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-7 inline-flex items-center gap-4 rounded-full bg-white px-7 py-4 text-sm font-bold text-[#141B2A] transition duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B5CAB]"
+            className="mt-7 inline-flex items-center gap-4 rounded-full bg-white px-7 py-4 text-sm font-bold text-[#141B2A] transition duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0F1D]"
           >
             JOIN SALESFORCE CAMPUS CLUB
             <span aria-hidden="true">→</span>

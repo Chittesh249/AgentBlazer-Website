@@ -41,13 +41,6 @@ export default function ProjectsPage() {
         />
 
         <div className="relative mx-auto max-w-[1500px] px-6 pb-20 pt-32 sm:px-10 lg:px-16 lg:pb-24">
-          <div className="flex items-center gap-3" data-parallax="0.06">
-            <span className="h-px w-10 bg-[#4A90D9]" />
-            <span className="text-[9px] uppercase tracking-[0.35em] text-white/40 sm:text-[10px]">
-              Salesforce Campus Club Builds
-            </span>
-          </div>
-
           <div className="mt-9 grid items-end gap-8 lg:grid-cols-[1fr_0.4fr]" data-parallax="0.08" data-reveal>
             <h1 className="text-[16vw] font-black leading-[0.78] tracking-[-0.08em] sm:text-[12vw] lg:text-[9vw]">
               IDEAS
@@ -57,7 +50,7 @@ export default function ProjectsPage() {
               REAL.
             </h1>
 
-            <p className="max-w-md pb-2 text-sm leading-7 text-white/40 sm:text-base">
+            <p className="max-w-md pb-2 text-sm leading-7 text-white/75 sm:text-base">
               Projects built by students who experiment, collaborate and turn
               ideas into something they can actually point to.
             </p>
@@ -73,13 +66,10 @@ export default function ProjectsPage() {
         <div className="mx-auto max-w-[1400px]">
           <div className="flex flex-col gap-6 border-b border-white/10 pb-8 lg:flex-row lg:items-end lg:justify-between" data-reveal>
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.35em] text-[#8FB8EE]">
-                Archive
-              </p>
               <h2 className="mt-3 text-5xl font-black leading-none tracking-[-0.05em] sm:text-6xl" data-parallax="0.06">
                 MORE BUILDS.
               </h2>
-              <p className="mt-3 text-[10px] font-semibold uppercase tracking-[0.3em] text-white/30">
+              <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-white/65">
                 {String(filteredArchive.length).padStart(2, "0")} projects
               </p>
             </div>
@@ -91,10 +81,10 @@ export default function ProjectsPage() {
                   type="button"
                   aria-pressed={activeFilter === filter}
                   onClick={() => setActiveFilter(filter)}
-                  className={`inline-flex min-h-11 items-center justify-center rounded-full border px-4 py-2.5 text-[10px] font-semibold tracking-[0.18em] transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8FB8EE] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D1526] ${
+                  className={`inline-flex min-h-11 items-center justify-center rounded-full border px-5 py-2.5 text-xs tracking-[0.18em] transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8FB8EE] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D1526] ${
                     activeFilter === filter
-                      ? "border-[#8FB8EE]/60 bg-[#4A90D9]/15 text-[#8FB8EE]"
-                      : "border-white/15 text-white/50 hover:border-white/40 hover:text-white"
+                      ? "border-white bg-white font-bold text-[#0A0F1D]"
+                      : "border-white/30 bg-white/5 font-semibold text-white/75 hover:border-white/50 hover:text-white"
                   }`}
                 >
                   {filter}
@@ -104,7 +94,7 @@ export default function ProjectsPage() {
           </div>
 
           {filteredArchive.length === 0 ? (
-            <p className="mt-8 rounded-[24px] border border-dashed border-white/15 px-6 py-10 text-center text-sm text-white/40" role="status">
+            <p className="mt-8 rounded-[24px] border border-dashed border-white/25 px-6 py-10 text-center text-sm text-white/75" role="status">
               No builds with this tag yet — try another filter.
             </p>
           ) : (
@@ -129,14 +119,14 @@ export default function ProjectsPage() {
                   </Link>
 
                   <div className="flex flex-1 flex-col p-6">
-                    <p className="text-[9px] font-semibold uppercase tracking-[0.3em] opacity-70" style={{ color: project.accent }}>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.3em] opacity-80" style={{ color: project.accent }}>
                       {project.category}
                     </p>
-                    <p className="mt-3 text-sm leading-6 text-white/60">{project.description}</p>
+                    <p className="mt-3 text-sm leading-6 text-white/80">{project.description}</p>
 
                     <ul className="mt-4 space-y-2">
                       {project.highlights.map((highlight) => (
-                        <li key={highlight} className="flex items-start gap-2.5 text-[13px] leading-5 text-white/45">
+                        <li key={highlight} className="flex items-start gap-2.5 text-[13px] leading-5 text-white/75">
                           <span aria-hidden="true" className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: project.accent }} />
                           <span>{highlight}</span>
                         </li>
@@ -147,7 +137,7 @@ export default function ProjectsPage() {
                       {project.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="rounded-full border border-white/12 px-2.5 py-1 text-[8px] font-semibold tracking-[0.18em] text-white/45"
+                          className="rounded-full border border-white/25 px-2.5 py-1 text-[11px] font-semibold tracking-[0.18em] text-white/70"
                         >
                           {tag}
                         </span>
@@ -164,19 +154,15 @@ export default function ProjectsPage() {
       {/* =====================================================
           CTA
       ===================================================== */}
-      <section className="relative overflow-hidden bg-[#0B5CAB] px-6 py-24 sm:px-10 lg:px-16">
+      <section className="bg-[#0B5CAB] relative overflow-hidden px-6 py-24 sm:px-10 lg:px-16">
         <div className="relative mx-auto max-w-4xl text-center" data-parallax="0.06">
-          <p className="text-[9px] uppercase tracking-[0.35em] text-white/55">
-            Have an idea?
-          </p>
-
           <h2 className="mt-5 text-6xl font-black leading-[0.84] tracking-[-0.07em] sm:text-8xl lg:text-[7vw]">
             BUILD
             <br />
             <span className="pb-3 pr-3 text-[#A8C8F0]">SOMETHING.</span>
           </h2>
 
-          <p className="mx-auto mt-7 max-w-xl text-sm leading-7 text-white/60 sm:text-base">
+          <p className="mx-auto mt-7 max-w-xl text-sm leading-7 text-white/85 sm:text-base">
             Find a team, experiment and turn your idea into something real
             with Salesforce Campus Club.
           </p>
@@ -185,7 +171,7 @@ export default function ProjectsPage() {
             href="https://forms.cloud.microsoft/r/uayWukJAGZ"
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-8 inline-flex items-center gap-4 rounded-full bg-white px-7 py-4 text-sm font-bold text-[#141B2A] transition duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B5CAB]"
+            className="mt-8 inline-flex items-center gap-4 rounded-full bg-white px-7 py-4 text-sm font-bold text-[#141B2A] transition duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0F1D]"
           >
             JOIN SALESFORCE CAMPUS CLUB
             <span aria-hidden="true">→</span>
