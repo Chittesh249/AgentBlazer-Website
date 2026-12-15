@@ -5,6 +5,7 @@ import Link from "next/link";
 
 import SiteHeader from "@/components/header/SiteHeader";
 import Footer from "@/components/footer/Footer";
+import { ArrowRight } from "@/components/ui/ArrowIcon";
 
 const activities = [
   {
@@ -399,8 +400,8 @@ export default function AboutPage() {
           >
             JOIN SALESFORCE CAMPUS CLUB
 
-            <span className="transition duration-300 group-hover:translate-x-1">
-              →
+            <span className="inline-flex items-center transition duration-300 group-hover:translate-x-1">
+              <ArrowRight className="h-4 w-4" />
             </span>
           </Link>
         </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ArrowRight } from "../ui/ArrowIcon";
 
 const activities = [
   {
@@ -237,7 +238,7 @@ export default function WhatWEDo() {
                       }
                     `}
                   >
-                    →
+                    <ArrowRight className="h-4 w-4" />
                   </span>
 
                 </div>

@@ -3,6 +3,7 @@
 
 import SiteHeader from "@/components/header/SiteHeader";
 import Footer from "@/components/footer/Footer";
+import { ArrowRight } from "@/components/ui/ArrowIcon";
 
 const reasons = [
   {
@@ -215,8 +216,8 @@ export default function JoinPage() {
                     {reason.number}
                   </span>
 
-                  <span className="text-[#0B5CAB] opacity-0 transition duration-300 group-hover:opacity-100">
-                    →
+                  <span className="inline-flex items-center text-[#0B5CAB] opacity-0 transition duration-300 group-hover:opacity-100">
+                    <ArrowRight className="h-4 w-4" />
                   </span>
 
                 </div>
@@ -504,8 +505,8 @@ export default function JoinPage() {
           >
             JOIN SALESFORCE CAMPUS CLUB
 
-            <span className="transition duration-300 group-hover:translate-x-1">
-              →
+            <span className="inline-flex items-center transition duration-300 group-hover:translate-x-1">
+              <ArrowRight className="h-4 w-4" />
             </span>
 
           </a>

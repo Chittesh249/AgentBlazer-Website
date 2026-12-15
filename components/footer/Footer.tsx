@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight } from "../ui/ArrowIcon";
 
 const navigation = [
   {
@@ -198,8 +199,8 @@ export default function Footer() {
             >
               Join Salesforce Campus Club
 
-              <span className="transition-transform group-hover:translate-x-1">
-                →
+              <span className="inline-flex items-center transition-transform group-hover:translate-x-1">
+                <ArrowRight className="h-4 w-4" />
               </span>
             </a>
 
