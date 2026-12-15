@@ -8,3 +8,16 @@ body {
   margin: 0;
   background: #050b18;
 }
+@keyframes mascot-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(-1deg); }
+}
+@keyframes mascot-float-soft {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-7px) rotate(-0.5deg); }
+}
+.mascot-float { animation: mascot-float 6s ease-in-out infinite; }
+.mascot-float-soft { animation: mascot-float-soft 7.5s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .mascot-float, .mascot-float-soft { animation: none; }
+}

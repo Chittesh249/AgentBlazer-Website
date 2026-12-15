@@ -131,7 +131,7 @@ export default function Community() {
 
           {/* Characters */}
 
-          {characters.map((character) => (
+          {characters.map((character, ci) => (
             <div
               key={character.name}
               className={`absolute ${character.position} z-10 hidden sm:block`}
@@ -144,7 +144,9 @@ export default function Community() {
                   alt={character.name}
                   width={300}
                   height={300}
+                  style={{ animationDelay: `${ci * 0.8}s` }}
                   className={`
+                    mascot-float
                     ${character.size}
                     object-contain
                     drop-shadow-[0_20px_25px_rgba(3,45,96,0.15)]
@@ -173,14 +175,15 @@ export default function Community() {
 
             <div className="flex items-end gap-1">
 
-              {characters.map((character) => (
+              {characters.map((character, ci) => (
                 <Image
                   key={character.name}
                   src={character.image}
                   alt={character.name}
                   width={120}
                   height={120}
-                  className="h-20 w-20 object-contain"
+                  style={{ animationDelay: `${ci * 0.7}s` }}
+                  className="mascot-float h-20 w-20 object-contain"
                 />
               ))}
 

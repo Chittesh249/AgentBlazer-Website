@@ -259,6 +259,7 @@ export default function AboutPage() {
               width={500}
               height={500}
               className="
+                mascot-float
                 relative
                 z-10
                 h-[330px]

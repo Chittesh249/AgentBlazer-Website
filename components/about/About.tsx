@@ -153,6 +153,7 @@ export default function About() {
               height={500}
               priority
               className="
+                mascot-float
                 relative
                 z-10
                 h-[280px]
